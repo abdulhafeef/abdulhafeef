@@ -36,14 +36,9 @@
 </h2>
 
 <div align="center">
-  <img src="https://github-stats-extended.vercel.app/api?username=abdulhafeef&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true" width="49.5%" alt="Abdul Hafeef's GitHub Stats" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=abdulhafeef&langs_count=8&layout=compact&theme=tokyonight&hide_border=true" width="49.5%" alt="Top Languages" />
-</div>
-
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=abdulhafeef&theme=tokyonight" width="33%" alt="Stats" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=abdulhafeef&theme=tokyonight" width="33%" alt="Repos Per Language" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=abdulhafeef&theme=tokyonight" width="33%" alt="Most Commit Language" />
+  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="33%" alt="Stats" />
+  <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="33%" alt="Repos Per Language" />
+  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="33%" alt="Most Commit Language" />
 </div>
 
 
@@ -60,10 +55,16 @@
   <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg" width="100%">
 </picture>
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=abdulhafeef&theme=tokyonight" width="100%" alt="Profile Details" />
+<img src="./profile-summary-card-output/tokyonight/0-profile-details.svg" width="100%" alt="Profile Details" />
 
 <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D Contribution Graph" />
 </div>
+
+
+<h2 align="center">⚡ Recent Activity</h2>
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
 
 <p align="center">
   <i>Thanks for visiting &mdash; let's keep building and learning together.</i>
