@@ -64,6 +64,10 @@
 <h2 align="center">⚡ Recent Activity</h2>
 
 <!--START_SECTION:activity-->
+1. 💪 Opened PR [#4](https://github.com/mshareef-git/NOVNN/pull/4) in [mshareef-git/NOVNN](https://github.com/mshareef-git/NOVNN)
+2. 🎉 Merged PR [#3](https://github.com/mshareef-git/NOVNN/pull/3) in [mshareef-git/NOVNN](https://github.com/mshareef-git/NOVNN)
+3. 💪 Opened PR [#3](https://github.com/mshareef-git/NOVNN/pull/3) in [mshareef-git/NOVNN](https://github.com/mshareef-git/NOVNN)
+4. ❗ Opened issue [#2](https://github.com/mshareef-git/NOVNN/issues/2) in [mshareef-git/NOVNN](https://github.com/mshareef-git/NOVNN)
 <!--END_SECTION:activity-->
 
 <p align="center">
