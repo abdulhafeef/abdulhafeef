@@ -64,10 +64,10 @@
 <h2 align="center">⚡ Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. 💪 Opened PR [#4](https://github.com/mshareef-git/Osmium/pull/4) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
-2. 🎉 Merged PR [#3](https://github.com/mshareef-git/Osmium/pull/3) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
-3. 💪 Opened PR [#3](https://github.com/mshareef-git/Osmium/pull/3) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
-4. ❗ Opened issue [#2](https://github.com/mshareef-git/Osmium/issues/2) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+1. 🗣 Commented on [#4](https://github.com/mshareef-git/Osmium/pull/4#issuecomment-7421324969) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+2. 💪 Opened PR [#4](https://github.com/mshareef-git/Osmium/pull/4) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+3. 🎉 Merged PR [#3](https://github.com/mshareef-git/Osmium/pull/3) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+4. 💪 Opened PR [#3](https://github.com/mshareef-git/Osmium/pull/3) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
 <!--END_SECTION:activity-->
 
 <p align="center">
