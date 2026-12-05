@@ -64,10 +64,10 @@
 <h2 align="center">⚡ Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. 💪 Opened PR [#1](https://github.com/abdulhafeef/built-it/pull/1) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
-2. 🗣 Commented on [#4](https://github.com/mshareef-git/Osmium/pull/4#issuecomment-7421324969) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
-3. 💪 Opened PR [#4](https://github.com/mshareef-git/Osmium/pull/4) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
-4. 🎉 Merged PR [#3](https://github.com/mshareef-git/Osmium/pull/3) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+1. 🎉 Merged PR [#1](https://github.com/abdulhafeef/built-it/pull/1) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
+2. 🎉 Merged PR [#4](https://github.com/mshareef-git/Osmium/pull/4) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+3. 💪 Opened PR [#1](https://github.com/abdulhafeef/built-it/pull/1) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
+4. 🗣 Commented on [#4](https://github.com/mshareef-git/Osmium/pull/4#issuecomment-7421324969) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
 <!--END_SECTION:activity-->
 
 <p align="center">
