@@ -64,10 +64,10 @@
 <h2 align="center">⚡ Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. ℹ️ Labeled issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
-2. ❗ Opened issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
-3. 🎉 Merged PR [#1](https://github.com/abdulhafeef/built-it/pull/1) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
-4. 🎉 Merged PR [#4](https://github.com/mshareef-git/Osmium/pull/4) in [mshareef-git/Osmium](https://github.com/mshareef-git/Osmium)
+1. 🎉 Merged PR [#2](https://github.com/abdulhafeef/built-it/pull/2) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
+2. 💪 Opened PR [#2](https://github.com/abdulhafeef/built-it/pull/2) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
+3. ℹ️ Labeled issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
+4. ❗ Opened issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
 <!--END_SECTION:activity-->
 
 <p align="center">
