@@ -1,80 +1,117 @@
-<div align="center">
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="Abdul Hafeef — Artificial Intelligence &amp; Data Science">
+  <br>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/typing.svg#still">
+    <img src="assets/typing.svg" width="520" alt="What if the outlier is the clue?">
+  </picture>
+</p>
 
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:06B6D4&height=200&section=header&text=Abdul%20Hafeef&fontSize=58&fontAlignY=40&animation=fadeIn&fontColor=white&desc=AI%20and%20Data%20Science%20-%20Projects%20-%20Always%20Learning&descAlignY=62&descSize=17" width="100%" alt="Abdul Hafeef - Header Banner" />
+<p align="center">
+  I’m pursuing a <b>B.E. in Artificial Intelligence &amp; Data Science</b>.<br>
+  I like turning small questions into experiments I can run, break and share.
+</p>
 
-  [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2000&pause=500&color=A78BFA&center=true&vCenter=true&width=600&lines=Hi%2C+I%27m+Abdul+Hafeef;AI+%26+Data+Science+Student;Exploring+ideas+and+technology;Building+things+worth+sharing)](https://git.io/typing-svg)
-
-  <p align="center">
+<p align="center">
     <a href="https://github.com/abdulhafeef"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
     <a href="https://www.linkedin.com/in/abdul-hafeef-59272532b/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
     <a href="mailto:abdulhafeefgit@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-    <img src="https://komarev.com/ghpvc/?username=abdulhafeef&style=for-the-badge&color=7C3AED&label=VIEWS" alt="Profile Views" />
-    <img src="https://img.shields.io/github/stars/abdulhafeef?affiliations=OWNER&style=for-the-badge&color=06B6D4&labelColor=0d1117" alt="Stars" />
-  </p>
+    <img src="https://komarev.com/ghpvc/?username=abdulhafeef&style=for-the-badge&color=7C3AED&label=VIEWS" alt="Profile views estimated by Komarev" />
+    <img src="https://img.shields.io/github/stars/abdulhafeef?affiliations=OWNER&style=for-the-badge&color=06B6D4&labelColor=0d1117" alt="Stars received on owned repositories" />
+</p>
 
-  <p align="center">
-    <i>Curious by nature, I enjoy exploring new ideas, experimenting with technology, and learning through building.</i><br/>
-    I'm pursuing a <b>BE in Artificial Intelligence &amp; Data Science</b>, and this is where I share projects and things I learn along the way.
-  </p>
-</div>
+<h2 align="center"><img src="assets/code.svg" width="22" alt=""> Skills &amp; Tools</h2>
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Python, TypeScript, JavaScript, C, C++, Java, HTML, CSS, React, Node.js, Tailwind CSS, PyTorch, TensorFlow, OpenCV, Arduino, Raspberry Pi, MySQL, MongoDB, Docker, Linux, Bash, Git, GitHub and VS Code" />
+</p>
 
-<h2 align="center">
-  <img src="https://media2.giphy.com/media/QssGEmpkyEOhBCb7e1/giphy.gif?cid=ecf05e47a0n3gi1bfqntqmob8g9aid1oyj2wr3ds3mg700bl&rid=giphy.gif" width="30px" height="30px" style="vertical-align: middle; position: relative; top: -2px;"/>
-  Skills &amp; Tools
-</h2>
+<h2 align="center">Selected Projects</h2>
 
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Skills & Tools" />
-</div>
+<p align="center">
+  <a href="https://github.com/abdulhafeef/spendwise-ai">SpendWise&nbsp;AI</a> &nbsp;·&nbsp;
+  <a href="https://github.com/abdulhafeef/built-it">Built-It</a> &nbsp;·&nbsp;
+  <a href="https://github.com/abdulhafeef/digital-seva-website">Digital&nbsp;Seva</a> &nbsp;·&nbsp;
+  <a href="https://github.com/mshareef-git/Osmium">Osmium</a> &nbsp;·&nbsp;
+  <a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme">Tsukiyo</a> &nbsp;·&nbsp;
+  <a href="https://github.com/abdulhafeef/omarchy-milky-way-theme">Milky&nbsp;Way</a>
+</p>
 
+<details>
+<summary>Project notes, demos and contributions</summary>
 
-<h2 align="center">
-  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="30px" height="30px" style="vertical-align: middle; position: relative; top: -2px;"/>
-  Contributions &amp; Stats
-  <img src="https://media.giphy.com/media/jSKBmKkvo2dPQQtsR1/giphy.gif" width="30px" height="30px" style="vertical-align: middle; position: relative; top: -2px;"/>
-</h2>
+- **[SpendWise AI](https://github.com/abdulhafeef/spendwise-ai)** · Track spending in rupees across wallets and compare it with monthly budgets and savings goals. [Live app](https://spendwise-ai-iota.vercel.app)
+- **[Built-It](https://github.com/abdulhafeef/built-it)** · Solve Python challenges to grow an isometric city in the browser.
+- **[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** · Find document checklists and ask application questions in English or Kannada. [Live site](https://digital-seva-website.pages.dev/)
+- **[Tsukiyo](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** · An Omarchy theme pairing midnight navy and lavender with painterly wallpapers.
+- **[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** · A second Omarchy theme brings gold highlights to a deep night sky.
+- **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
 
-<div align="center">
-  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="33%" alt="Stats" />
-  <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="33%" alt="Repos Per Language" />
-  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="33%" alt="Most Commit Language" />
-</div>
+</details>
 
+<h2 align="center">Contributions &amp; Stats</h2>
 
-<h2 align="center">
-  <img src="https://i.imgur.com/dBaSKWF.gif" height="30px" width="30px" style="vertical-align: middle; position: relative; top: -2px;"/>
-  GitHub Activity
-  <img src="https://i.imgur.com/dBaSKWF.gif" height="30px" width="30px" style="vertical-align: middle; position: relative; top: -2px;"/>
-</h2>
+<p align="center">
+  <picture>
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/overview-mobile-dark.svg">
+    <source media="(max-width: 960px)" srcset="assets/generated/overview-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/overview-dark.svg">
+    <img src="assets/generated/overview-light.svg" width="100%" alt="Calendar contributions and visible commits, pull requests and issues over the last 365 days">
+  </picture>
+</p>
 
-<div align="center">
+<details>
+<summary>Account history, streaks and language breakdown</summary>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/history-mobile-dark.svg">
+    <source media="(max-width: 960px)" srcset="assets/generated/history-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/history-dark.svg">
+    <img src="assets/generated/history-light.svg" width="100%" alt="Lifetime totals, active days, contribution categories, streaks and primary repository languages">
+  </picture>
+</p>
+
+<sub>Calendar totals include publicly shared restricted activity. Category counts reflect visible activity. The radar’s Repos axis counts repositories with qualifying commits.</sub>
+
+</details>
+
+<h2 align="center">GitHub Activity</h2>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/landscape-light.svg#still">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg">
+    <source media="(max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg">
+    <img src="assets/generated/landscape-light.svg" width="100%" alt="Abdul Hafeef · weekly contributions, annual 3D calendar, contribution radar, public code bytes, stars and forks received">
+  </picture>
+</p>
+
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg" width="100%">
+  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
-
-<img src="./profile-summary-card-output/tokyonight/0-profile-details.svg" width="100%" alt="Profile Details" />
-
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D Contribution Graph" />
-</div>
-
-
-<h2 align="center">⚡ Recent Activity</h2>
-
-<!--START_SECTION:activity-->
-1. 🎉 Merged PR [#2](https://github.com/abdulhafeef/built-it/pull/2) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
-2. 💪 Opened PR [#2](https://github.com/abdulhafeef/built-it/pull/2) in [abdulhafeef/built-it](https://github.com/abdulhafeef/built-it)
-3. ℹ️ Labeled issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
-4. ❗ Opened issue [#362](https://github.com/omacom/omarchy-theme-registry/issues/362) in [omacom/omarchy-theme-registry](https://github.com/omacom/omarchy-theme-registry)
-<!--END_SECTION:activity-->
-
-<p align="center">
-  <i>Thanks for visiting &mdash; let's keep building and learning together.</i>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:4E7FD4,100:06B6D4&height=120&section=footer&animation=twinkling" width="100%" alt="Footer Banner" />
+<h2 align="center">Recent Activity</h2>
+
+<!--START_SECTION:activity-->
+1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5423482eb562cbfed9493001b0dd91a3d1ccaa5a) · connect manufacturing, neighborhood projects and deliveries…
+2. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
+3. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
+4. Merged [built-it PR #1](https://github.com/abdulhafeef/built-it/pull/1) · Township Visual Redesign, 37 Illustrated Buildings,…
+5. Merged [Osmium PR #4](https://github.com/mshareef-git/Osmium/pull/4) · update README with OSMIUM overview and UI screenshots
+<!--END_SECTION:activity-->
+
+<p align="center"><i>Thanks for stopping by. There’s always another question worth following.</i></p>
+
+<img src="assets/footer.svg" width="100%" alt="">
 
 <p align="center">
   <sub>Template design inspired by <a href="https://github.com/zyh3699">© Zephyr Zhong (zyh3699)</a></sub>

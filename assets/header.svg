@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="216" viewBox="0 0 1000 216">
+  <defs>
+    <linearGradient id="ocean" gradientUnits="userSpaceOnUse" x2="1000" y2="30">
+      <stop stop-color="#762ee4"/><stop offset=".48" stop-color="#283c9a"/>
+      <stop offset=".8" stop-color="#086697"/><stop offset="1" stop-color="#089fb6"/>
+    </linearGradient>
+    <path id="wave" d="M-100 -35V165Q50 128 250 165T650 165T1050 165V-35Z"/>
+    <style>
+      @media(prefers-reduced-motion:no-preference){
+        .drift{animation:swell 11s ease-in-out infinite alternate}
+        .back{animation:swell 8s ease-in-out infinite alternate-reverse}
+        @keyframes swell{to{transform:translate(85px,5px)}}
+      }
+    </style>
+  </defs>
+  <g fill="url(#ocean)">
+    <g transform="translate(0 17)"><use href="#wave" opacity=".26" class="back"/></g>
+    <path d="M0 0H1000V174Q860 202 610 169T180 177Q90 193 0 170Z" opacity=".55"/>
+    <use href="#wave" class="drift"/>
+  </g>
+  <path d="M-90 101Q110 171 320 145T740 151T1120 78" fill="none" stroke="#cef9ff" stroke-opacity=".38" class="back"/>
+  <g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle">
+    <text x="500" y="88" font-size="66" font-weight="750" letter-spacing="-2">Abdul Hafeef</text>
+    <text x="500" y="129" font-size="30" font-weight="500">Artificial Intelligence &amp; Data Science</text>
+  </g>
+</svg>
