@@ -286,7 +286,10 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 21)
+        self.assertEqual(
+            len([p for p in paths if not p.startswith("assets/projects/")]), 21
+        )
+        self.assertEqual(len(paths), 45)
         self.assertEqual(sum(p.endswith("#still") for p in paths), 5)
         paths = [p.split("#")[0] for p in paths]
         self.assertEqual(
@@ -333,7 +336,29 @@ class Output(unittest.TestCase):
             workflow = (ROOT / f".github/workflows/{name}.yml").read_text()
             self.assertIn("HEAD:" + branch, workflow)
             self.assertIn("github.ref == 'refs/heads/main'", workflow)
-            for bad in ["--force", "pull_request", "secrets.GH_TOKEN", "  push:"]:
+            # Pushes may only refresh the corresponding generator on main.
+            allowed = [f".github/workflows/{name}.yml"]
+            if name == "profile":
+                allowed.extend(
+                    f"scripts/{module}.py"
+                    for module in (
+                        "activity",
+                        "collect",
+                        "refresh",
+                        "render",
+                        "terrain",
+                    )
+                )
+            self.assertEqual(workflow.count("  push:"), 1)
+            self.assertEqual(
+                workflow.split("  push:\n")[1].split("\n\n")[0].splitlines(),
+                [
+                    "    branches: [main]",
+                    "    paths:",
+                    *[f"      - {path}" for path in allowed],
+                ],
+            )
+            for bad in ["--force", "pull_request", "secrets.GH_TOKEN"]:
                 self.assertNotIn(bad, workflow)
             for action in re.findall(r"uses: (\S+)", workflow):
                 self.assertRegex(action, "@[0-9a-f]{40}$")

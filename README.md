@@ -29,12 +29,42 @@
 <h2 align="center">Selected Projects</h2>
 
 <p align="center">
-  <a href="https://github.com/abdulhafeef/spendwise-ai">SpendWise&nbsp;AI</a> &nbsp;·&nbsp;
-  <a href="https://github.com/abdulhafeef/built-it">Built-It</a> &nbsp;·&nbsp;
-  <a href="https://github.com/abdulhafeef/digital-seva-website">Digital&nbsp;Seva</a> &nbsp;·&nbsp;
-  <a href="https://github.com/mshareef-git/Osmium">Osmium</a> &nbsp;·&nbsp;
-  <a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme">Tsukiyo</a> &nbsp;·&nbsp;
-  <a href="https://github.com/abdulhafeef/omarchy-milky-way-theme">Milky&nbsp;Way</a>
+  <a href="https://github.com/abdulhafeef/spendwise-ai"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/spendwise-ai-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-dark.svg">
+    <img src="assets/projects/spendwise-ai-light.svg" alt="SpendWise AI">
+  </picture></a>
+  <a href="https://github.com/abdulhafeef/built-it"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/built-it-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/built-it-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/built-it-dark.svg">
+    <img src="assets/projects/built-it-light.svg" alt="Built-It">
+  </picture></a>
+  <a href="https://github.com/abdulhafeef/digital-seva-website"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/digital-seva-website-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-dark.svg">
+    <img src="assets/projects/digital-seva-website-light.svg" alt="Digital Seva">
+  </picture></a>
+  <a href="https://github.com/mshareef-git/Osmium"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/osmium-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/osmium-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/osmium-dark.svg">
+    <img src="assets/projects/osmium-light.svg" alt="Osmium">
+  </picture></a>
+  <a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-tsukiyo-theme-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-dark.svg">
+    <img src="assets/projects/omarchy-tsukiyo-theme-light.svg" alt="Tsukiyo">
+  </picture></a>
+  <a href="https://github.com/abdulhafeef/omarchy-milky-way-theme"><picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-small-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-milky-way-theme-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-dark.svg">
+    <img src="assets/projects/omarchy-milky-way-theme-light.svg" alt="Milky Way">
+  </picture></a>
 </p>
 
 <details>
@@ -46,6 +76,12 @@
 - **[Tsukiyo](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** · An Omarchy theme pairing midnight navy and lavender with painterly wallpapers.
 - **[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** · A second Omarchy theme brings gold highlights to a deep night sky.
 - **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
+
+<!--START_SECTION:repositories-->
+**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project)
+
+**Public forks** · [NOVEN](https://github.com/abdulhafeef/NOVEN) · [NOVNN](https://github.com/abdulhafeef/NOVNN)
+<!--END_SECTION:repositories-->
 
 </details>
 
@@ -76,6 +112,14 @@
 
 </details>
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg">
+  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg" width="100%">
+</picture>
+</p>
+
 <h2 align="center">GitHub Activity</h2>
 
 <p align="center">
@@ -91,22 +135,17 @@
   </picture>
 </p>
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg" width="100%">
-</picture>
-</p>
-
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5423482eb562cbfed9493001b0dd91a3d1ccaa5a) · connect manufacturing, neighborhood projects and deliveries…
+1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/0060e75c26a2d614fd2dc0968bdb09b7de0aeec3) · teach Python through Code Your City with guided island…
 2. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
 3. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
-4. Merged [built-it PR #1](https://github.com/abdulhafeef/built-it/pull/1) · Township Visual Redesign, 37 Illustrated Buildings,…
-5. Merged [Osmium PR #4](https://github.com/mshareef-git/Osmium/pull/4) · update README with OSMIUM overview and UI screenshots
+4. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
+5. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
+6. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
+7. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
+8. Merged [Osmium PR #4](https://github.com/mshareef-git/Osmium/pull/4) · update README with OSMIUM overview and UI screenshots
 <!--END_SECTION:activity-->
 
 <p align="center"><i>Thanks for stopping by. There’s always another question worth following.</i></p>

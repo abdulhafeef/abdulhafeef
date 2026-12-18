@@ -304,10 +304,6 @@ def donut(counter):
     body = text(0, 19, "Code by measured bytes", 19, weight=650)
     if not total:
         return body + text(0, 98, "No classified code", 16, 3)
-    unit = min(4, int(log10(total) / 3))
-    body += text(68, 107, f"{total / 1000**unit:.2f}", 20, 2, "middle", 650) + text(
-        68, 128, ["B", "kB", "MB", "GB", "TB"][unit], 15, 3, "middle"
-    )
     for i, (lang, start, angle) in enumerate(segments(counter)):
         color = COLORS.get(lang, "#8391a5")
         y = 56 + i * 27
