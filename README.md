@@ -138,14 +138,14 @@
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/0060e75c26a2d614fd2dc0968bdb09b7de0aeec3) · teach Python through Code Your City with guided island…
-2. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
-3. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
-4. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
-5. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
-6. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
-7. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
-8. Merged [Osmium PR #4](https://github.com/mshareef-git/Osmium/pull/4) · update README with OSMIUM overview and UI screenshots
+1. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
+2. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/0060e75c26a2d614fd2dc0968bdb09b7de0aeec3) · teach Python through Code Your City with guided island…
+3. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
+4. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
+5. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
+6. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
+7. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
+8. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
 <!--END_SECTION:activity-->
 
 <p align="center"><i>Thanks for stopping by. There’s always another question worth following.</i></p>
