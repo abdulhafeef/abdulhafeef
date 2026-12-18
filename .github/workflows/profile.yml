@@ -1,0 +1,39 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: profile-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'abdulhafeef/abdulhafeef' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests
+      - name: Read public metrics and validate the full update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/refresh.py
+      - name: Publish changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md assets/generated
+          git diff --cached --quiet && exit 0
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh contribution charts and recent activity'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main

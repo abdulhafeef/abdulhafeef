@@ -1,50 +1,81 @@
-name: Generate Snake Animation
-
+name: Refresh contribution snake
 on:
-  # Run automatically every 6 hours
   schedule:
-    - cron: "15 */6 * * *"
-
-  # Allow manual trigger from the GitHub Actions tab
+    - cron: '43 3 * * *'
   workflow_dispatch:
 
-  # Run on push to main branch
-  push:
-    branches:
-      - main
-      - master
-
-permissions:
-  contents: write
+permissions: {}
+concurrency:
+  group: profile-output
+  cancel-in-progress: false
 
 jobs:
-  generate:
+  render:
+    if: github.repository == 'abdulhafeef/abdulhafeef' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      light: ${{ steps.pack.outputs.light }}
+      dark: ${{ steps.pack.outputs.dark }}
     steps:
-      # Checkout repository
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GH_TOKEN }}
-
-      # Generate snake SVGs from abdulhafeef's contribution graph
-      - name: Generate Snake
-        uses: Platane/snk@v3
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: abdulhafeef
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-            dist/ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+            dist/github-contribution-grid-snake.svg?color_snake=#036b83&color_dots=#d6e0f2,#b298f1,#746be5,#4487ec,#0ca5cf
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#65e6cb&color_dots=#26345e,#7955d9,#8b9fff,#629df8,#22c8e5
+      - id: pack
+        run: |
+          echo "light=$(base64 -w0 dist/github-contribution-grid-snake.svg)" >> "$GITHUB_OUTPUT"
+          echo "dark=$(base64 -w0 dist/github-contribution-grid-snake-dark.svg)" >> "$GITHUB_OUTPUT"
 
-      # Deploy generated SVGs to the 'output' branch
-      - name: Push to Output Branch
-        uses: crazy-max/ghaction-github-pages@v4
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          target_branch: output
-          build_dir: dist
+          ref: output
+          persist-credentials: false
+      - name: Validate both images before copying
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          LIGHT: ${{ needs.render.outputs.light }}
+          DARK: ${{ needs.render.outputs.dark }}
+        run: |
+          python3 -I - <<'PY'
+          import base64, os, pathlib, re, xml.etree.ElementTree as ET
+          files = {}
+          for key, suffix in [('LIGHT', ''), ('DARK', '-dark')]:
+              data = base64.b64decode(os.environ[key], validate=True)
+              root = ET.fromstring(data)
+              if root.get('viewBox') not in ('-16 -32 880 192', '-16 -32 896 192') or len(root) < 365:
+                  raise ValueError('Incomplete calendar')
+              for node in root.iter():
+                  if node.tag not in {'{http://www.w3.org/2000/svg}'+t for t in ['svg','style','desc','rect']}:
+                      raise ValueError('Unexpected element')
+                  if any(k.lower().startswith('on') or k.endswith('href') for k in node.attrib):
+                      raise ValueError('Unexpected SVG attribute')
+              if b'@keyframes' not in data or re.search(rb'url\s*\(|@import', data, re.I):
+                  raise ValueError('Unexpected animation')
+              files[pathlib.Path(f'github-contribution-grid-snake{suffix}.svg')] = data
+          for path, data in files.items():
+              temp = path.with_suffix('.tmp')
+              with temp.open('xb') as f:
+                  f.write(data)
+              temp.replace(path)
+          PY
+      - name: Update only the two existing SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh contribution snake'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:output
