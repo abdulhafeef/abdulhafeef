@@ -1,8 +1,12 @@
 name: Refresh contribution snake
 on:
   schedule:
-    - cron: '43 3 * * *'
+    - cron: '37 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/snake.yml
 
 permissions: {}
 concurrency:
@@ -24,8 +28,8 @@ jobs:
         with:
           github_user_name: abdulhafeef
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#036b83&color_dots=#d6e0f2,#b298f1,#746be5,#4487ec,#0ca5cf
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#65e6cb&color_dots=#26345e,#7955d9,#8b9fff,#629df8,#22c8e5
+            dist/github-contribution-grid-snake.svg?color_snake=#5222a4&color_dots=#d6e0f2,#b298f1,#746be5,#4487ec,#0ca5cf
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#c4b5fd&color_dots=#26345e,#7955d9,#8b9fff,#629df8,#22c8e5
       - id: pack
         run: |
           echo "light=$(base64 -w0 dist/github-contribution-grid-snake.svg)" >> "$GITHUB_OUTPUT"
@@ -49,6 +53,10 @@ jobs:
         run: |
           python3 -I - <<'PY'
           import base64, os, pathlib, re, xml.etree.ElementTree as ET
+          expected = {
+              'LIGHT': ['#5222a4', '#d6e0f2', '#b298f1', '#746be5', '#4487ec', '#0ca5cf'],
+              'DARK': ['#c4b5fd', '#26345e', '#7955d9', '#8b9fff', '#629df8', '#22c8e5'],
+          }
           files = {}
           for key, suffix in [('LIGHT', ''), ('DARK', '-dark')]:
               data = base64.b64decode(os.environ[key], validate=True)
@@ -62,6 +70,19 @@ jobs:
                       raise ValueError('Unexpected SVG attribute')
               if b'@keyframes' not in data or re.search(rb'url\s*\(|@import', data, re.I):
                   raise ValueError('Unexpected animation')
+              css = root.findtext('{http://www.w3.org/2000/svg}style', '').lower()
+              colors = dict(re.findall(r'--(cs|ce|c[0-4]):([^;}]+)', css))
+              body, *cells = expected[key]
+              if colors.get('cs') != body or colors.get('ce') != cells[0] or any(
+                  colors.get(f'c{i}') != color for i, color in enumerate(cells)
+              ):
+                  raise ValueError('Unexpected snake palette')
+              if 'fill:var(--cs)' not in css or 'fill:var(--ce)' not in css:
+                  raise ValueError('Missing snake or grid')
+              for kind in ('c', 'u'):
+                  rules = re.findall(rf'\.{kind}\.{kind}\d+\{{fill:([^;}}]+)', css)
+                  if not rules or any(not re.fullmatch(r'var\(--c[1-4]\)', fill) for fill in rules):
+                      raise ValueError('Unexpected cell or collection bar color')
               files[pathlib.Path(f'github-contribution-grid-snake{suffix}.svg')] = data
           for path, data in files.items():
               temp = path.with_suffix('.tmp')

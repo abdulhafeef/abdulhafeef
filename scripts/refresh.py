@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 from xml.etree import ElementTree as ET
 
 from activity import recent, replace
-from collect import collect
+from collect import USER, collect
 from render import render
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,9 +58,43 @@ def write(path, data):
         temp.unlink(missing_ok=True)
 
 
+def repository_list(text, inventory):
+    """List owned public projects that are not already curated above."""
+    start = "<!--START_SECTION:repositories-->"
+    end = "<!--END_SECTION:repositories-->"
+    if (
+        text.count(start) != 1
+        or text.count(end) != 1
+        or text.index(start) >= text.index(end)
+    ):
+        raise ValueError("Invalid repository markers")
+    prefix, rest = text.split(start)
+    selected = set(
+        re.findall(rf'href="https://github.com/{USER}/([A-Za-z0-9_.-]+)"', prefix)
+    )
+    groups = {False: [], True: []}
+    for name in sorted(inventory, key=str.casefold):
+        if name in selected:
+            continue
+        row = inventory[name]
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", name) or name in {".", ".."}:
+            raise ValueError("Invalid repository name")
+        label = name.replace("_", r"\_")
+        link = f"[{label}](https://github.com/{USER}/{name})"
+        groups[row["fork"]].append(link + (" (archived)" if row["archived"] else ""))
+    lines = [
+        f"**{label}** · " + " · ".join(groups[fork])
+        for fork, label in [(False, "Other public non-forks"), (True, "Public forks")]
+        if groups[fork]
+    ]
+    return prefix + start + "\n" + "\n\n".join(lines) + "\n" + end + rest.split(end)[1]
+
+
 def refresh(stats, lines, root=ROOT):
     readme = root / "README.md"
     updated = replace(readme.read_bytes().decode(), lines)
+    if "inventory" in stats:
+        updated = repository_list(updated, stats["inventory"])
     files = render(stats)
     for svg in files.values():
         validate(svg)
@@ -81,4 +115,5 @@ def refresh(stats, lines, root=ROOT):
 
 
 if __name__ == "__main__":
-    refresh(collect(), recent())
+    snapshot = collect()
+    refresh(snapshot, recent(snapshot["inventory"]))

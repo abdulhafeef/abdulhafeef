@@ -1,8 +1,17 @@
 name: Refresh profile
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile.yml
+      - scripts/activity.py
+      - scripts/collect.py
+      - scripts/refresh.py
+      - scripts/render.py
+      - scripts/terrain.py
 
 permissions: {}
 concurrency:

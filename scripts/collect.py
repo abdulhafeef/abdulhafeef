@@ -119,15 +119,29 @@ def streaks(values):
     return current, best
 
 
-def repositories(expected):
+def public_rows(expected):
     rows = list(pages(f"users/{USER}/repos?type=owner"))
     if len(rows) != expected or len({r["name"] for r in rows}) != expected:
         raise ValueError("Public inventory changed during refresh")
+    for r in rows:
+        if (
+            r["private"] is not False
+            or r.get("visibility", "public") != "public"
+            or r["owner"]["login"] != USER
+            or type(r["fork"]) is not bool
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+", r["name"])
+            or r["name"] in {".", ".."}
+        ):
+            raise ValueError("Unexpected repository")
+    return rows
+
+
+def repositories(expected, rows=None):
+    if rows is None:
+        rows = public_rows(expected)
     languages, sizes = Counter(), Counter()
     originals = stars = forks = 0
     for r in rows:
-        if r["private"] or r["owner"]["login"] != USER or type(r["fork"]) is not bool:
-            raise ValueError("Unexpected repository")
         stars += number(r["stargazers_count"])
         if r["fork"]:
             continue
@@ -162,7 +176,14 @@ def collect():
         commits += counts[0]
     if any(history.get(d, 0) != n for d, n in days.items()):
         raise ValueError("Calendar changed during refresh")
+    expected = number(user["public_repos"])
+    rows = public_rows(expected)
+    inventory = {
+        r["name"]: {k: r[k] for k in ("fork", "default_branch", "archived", "id")}
+        for r in rows
+    }
     return dict(
+        inventory=inventory,
         days=days,
         categories=categories,
         joined=joined,
@@ -170,5 +191,5 @@ def collect():
         commits=commits,
         streaks=streaks(list(history.values())),
         year=sum(n for d, n in history.items() if d.year == today.year),
-        **repositories(number(user["public_repos"])),
+        **repositories(expected, rows),
     )
