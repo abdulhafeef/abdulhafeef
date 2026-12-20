@@ -138,8 +138,8 @@
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
-2. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/0060e75c26a2d614fd2dc0968bdb09b7de0aeec3) · teach Python through Code Your City with guided island…
+1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
+2. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
 3. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
 4. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
 5. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
