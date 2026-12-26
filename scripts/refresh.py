@@ -1,5 +1,6 @@
 """Validate an entire refresh before replacing any file."""
 
+import hashlib
 import os
 import re
 from pathlib import Path
@@ -13,7 +14,17 @@ from render import render
 ROOT = Path(__file__).resolve().parents[1]
 
 
+HEADER_SHA256 = "03a8c80ba060902460d241e4ba5f88431148ba36bb55728e5a08652f0be0446f"
+
+
+def validate_header(data):
+    if hashlib.sha256(data).hexdigest() != HEADER_SHA256:
+        raise ValueError("Unexpected profile header")
+
+
 def validate(svg):
+    if re.search(r"@import|url\s*\((?!#)", svg, re.IGNORECASE):
+        raise ValueError("External dependency")
     root = ET.fromstring(svg)
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("Expected SVG")
@@ -31,9 +42,9 @@ def validate(svg):
             if not key or key in ids:
                 raise ValueError("Invalid SVG id")
             ids.add(key)
-        if node.tag.split("}")[-1] in ("script", "foreignObject", "image") or any(
-            k.lower().startswith("on") for k in node.attrib
-        ):
+        if node.tag.split("}")[-1] in ("script", "foreignObject", "image"):
+            raise ValueError("Unsafe SVG")
+        if any(k.lower().startswith("on") for k in node.attrib):
             raise ValueError("Unsafe SVG")
         for k, v in node.attrib.items():
             if k.endswith("href") and not v.startswith("#"):
@@ -103,6 +114,9 @@ def refresh(stats, lines, root=ROOT):
         validate(svg)
     for ref in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', updated):
         ref, _, fragment = ref.partition("#")
+        if ref == "assets/header.png" and not fragment:
+            validate_header((root / ref).read_bytes())
+            continue
         if ref.startswith("assets/generated/"):
             if ref.split("/")[-1] not in files:
                 raise ValueError("Missing generated graphic")

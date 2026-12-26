@@ -265,7 +265,7 @@ class InventoryTests(unittest.TestCase):
             manual = "Handwritten intro\n" + README + "\nHandwritten note"
             (path / "README.md").write_text(manual)
             (path / "assets").mkdir()
-            for f in (ROOT / "assets").glob("*.svg"):
+            for f in (ROOT / "assets").glob("*.*"):
                 (path / "assets" / f.name).write_bytes(f.read_bytes())
 
             def run():

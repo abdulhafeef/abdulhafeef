@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Abdul Hafeef — Artificial Intelligence &amp; Data Science">
+  <img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">
   <br>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/typing.svg#still">
@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  I’m pursuing a <b>B.E. in Artificial Intelligence &amp; Data Science</b>.<br>
-  I like turning small questions into experiments I can run, break and share.
+  Fascinated by how machines learn, how patterns emerge, and how uncertainty shapes predictions.<br>
+  I turn mathematical intuition into computational experiments.
 </p>
 
 <p align="center">

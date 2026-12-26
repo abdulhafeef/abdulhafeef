@@ -285,6 +285,8 @@ class Output(unittest.TestCase):
             '<use href="#missing"/>',
             "<script/>",
             "<image/>",
+            "<style>@import 'external.css'</style>",
+            '<g fill="url(https://example.org)"/>',
         ):
             with self.assertRaises(ValueError):
                 refresh.validate(render.card(12, data, render.LIGHT))
@@ -301,8 +303,24 @@ class Output(unittest.TestCase):
             {"assets/generated/" + name for name in render.render(fixture())},
         )
         for path in paths:
-            refresh.validate((ROOT / path).read_text())
+            if path.endswith(".svg"):
+                refresh.validate((ROOT / path).read_text())
         self.assertEqual((ROOT / "assets/typing.svg").read_text(), typing_svg.typing())
+
+    def test_header(self):
+        md = (ROOT / "README.md").read_text()
+        self.assertIn(
+            '<img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">',
+            md,
+        )
+        self.assertNotIn("header.svg", md)
+        data = (ROOT / "assets/header.png").read_bytes()
+        refresh.validate_header(data)
+        self.assertEqual(int.from_bytes(data[16:20]), 3 * int.from_bytes(data[20:24]))
+        with self.assertRaises(ValueError):
+            refresh.validate_header(data[:-1])
+        self.assertEqual(typing_svg.LINES[0], "What if the outlier is the clue?")
+        self.assertNotIn("Student", typing_svg.typing())
 
     def test_dimensions(self):
         with self.assertRaises(ValueError):
