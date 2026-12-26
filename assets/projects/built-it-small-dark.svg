@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148" height="44" viewBox="0 0 148 44">
-  <title>Built-It</title>
-  <rect x="4" y="4" width="140" height="36" rx="11" fill="#0D1117"/>
-  <rect x="4" y="4" width="140" height="36" rx="11" fill="#FFB547" fill-opacity=".09" stroke="#FFB547" stroke-opacity=".75" stroke-width="1.2"/>
-  <path transform="translate(38.5 12) scale(0.8333)" d="M1 21h22M2 21V10h6m0 11V3h8v18m0-13h6v13M5 13v1m0 3v1m14-7v1m0 3v1M11 6h2m-2 4h2m-2 4h2m-1 4v3" fill="none" stroke="#FFB547" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="65.5" y="26.90" font-family="system-ui, sans-serif" font-size="14" font-weight="600" textLength="44" lengthAdjust="spacingAndGlyphs" fill="#F0F6FC">Built-It</text>
-</svg>

@@ -28,44 +28,17 @@
 
 <h2 align="center">Selected Projects</h2>
 
-<p align="center">
-  <a href="https://github.com/abdulhafeef/spendwise-ai"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/spendwise-ai-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-dark.svg">
-    <img src="assets/projects/spendwise-ai-light.svg" alt="SpendWise AI">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/built-it"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/built-it-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/built-it-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/built-it-dark.svg">
-    <img src="assets/projects/built-it-light.svg" alt="Built-It">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/digital-seva-website"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/digital-seva-website-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-dark.svg">
-    <img src="assets/projects/digital-seva-website-light.svg" alt="Digital Seva">
-  </picture></a>
-  <a href="https://github.com/mshareef-git/Osmium"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/osmium-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/osmium-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/osmium-dark.svg">
-    <img src="assets/projects/osmium-light.svg" alt="Osmium">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-tsukiyo-theme-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-dark.svg">
-    <img src="assets/projects/omarchy-tsukiyo-theme-light.svg" alt="Tsukiyo">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/omarchy-milky-way-theme"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-milky-way-theme-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-dark.svg">
-    <img src="assets/projects/omarchy-milky-way-theme-light.svg" alt="Milky Way">
-  </picture></a>
-</p>
+**[SpendWise AI](https://github.com/abdulhafeef/spendwise-ai)** — Spending insights in rupees
+
+**[Built-It](https://github.com/abdulhafeef/built-it)** — A city that grows as you learn Python
+
+**[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** — Civic guides in Kannada and English
+
+**[Osmium](https://github.com/mshareef-git/Osmium)** — I built the guided meditation feature for our four-person college project
+
+**[Tsukiyo 月夜](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** — A moonlit Omarchy theme
+
+**[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** — An Omarchy theme inspired by the night sky
 
 <details>
 <summary>Project notes, demos and contributions</summary>

@@ -293,10 +293,7 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(
-            len([p for p in paths if not p.startswith("assets/projects/")]), 21
-        )
-        self.assertEqual(len(paths), 45)
+        self.assertEqual(len(paths), 21)
         self.assertEqual(sum(p.endswith("#still") for p in paths), 5)
         paths = [p.split("#")[0] for p in paths]
         self.assertEqual(

@@ -70,7 +70,10 @@ def repository_list(text, inventory):
         raise ValueError("Invalid repository markers")
     prefix, rest = text.split(start)
     selected = set(
-        re.findall(rf'href="https://github.com/{USER}/([A-Za-z0-9_.-]+)"', prefix)
+        re.findall(
+            rf'(?:href="|\]\()https://github.com/{USER}/([A-Za-z0-9_.-]+)[")]',
+            prefix.split("<details>", 1)[0],
+        )
     )
     groups = {False: [], True: []}
     for name in sorted(inventory, key=str.casefold):

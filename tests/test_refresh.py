@@ -262,11 +262,9 @@ class InventoryTests(unittest.TestCase):
         s["inventory"] = {"example": info()}
         with TemporaryDirectory() as d:
             path = Path(d)
-            (path / "README.md").write_text(README)
+            manual = "Handwritten intro\n" + README + "\nHandwritten note"
+            (path / "README.md").write_text(manual)
             (path / "assets").mkdir()
-            from shutil import copytree
-
-            copytree(ROOT / "assets/projects", path / "assets/projects")
             for f in (ROOT / "assets").glob("*.svg"):
                 (path / "assets" / f.name).write_bytes(f.read_bytes())
 
@@ -277,6 +275,10 @@ class InventoryTests(unittest.TestCase):
             a = run()
             self.assertEqual(a, run())
             updated = (path / "README.md").read_text()
+            self.assertTrue(updated.startswith("Handwritten intro"))
+            self.assertTrue(updated.endswith("Handwritten note"))
+            self.assertIn("[example](https://github.com/abdulhafeef/example)", updated)
+            self.assertIn("1. real link", updated)
             self.assertEqual(
                 updated.split("<!--END_SECTION:repositories-->")[1].split(
                     activity.START

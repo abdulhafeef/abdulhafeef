@@ -226,7 +226,7 @@ class GraphTests(unittest.TestCase):
             .split("Selected Projects</h2>")[1]
             .split("<details>")[0]
         )
-        projects = re.findall('href="https://github.com/([^"]+)"', row)
+        projects = re.findall(r"\]\(https://github.com/([^)]+)\)", row)
         self.assertEqual(
             projects,
             [

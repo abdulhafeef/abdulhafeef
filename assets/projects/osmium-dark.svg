@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="50" viewBox="0 0 216 50">
-  <title>Osmium</title>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#0D1117"/>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#FF8088" fill-opacity=".09" stroke="#FF8088" stroke-opacity=".75" stroke-width="1.2"/>
-  <path transform="translate(58.5 13) scale(1.0000)" d="M12 20Q3 12 12 3Q21 12 12 20ZM8 10Q5 8 1.5 8Q2 20 12 20Q22 20 22.5 8Q19 8 16 10M2 18Q6 22 12 20Q18 22 22 18" fill="none" stroke="#FF8088" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="92.5" y="30.95" font-family="system-ui, sans-serif" font-size="17" font-weight="600" textLength="65" lengthAdjust="spacingAndGlyphs" fill="#F0F6FC">Osmium</text>
-</svg>

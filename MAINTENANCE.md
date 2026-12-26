@@ -55,6 +55,6 @@ The built-in GitHub token suffices for the intended public mode. GH_TOKEN in the
 
 For a failure, inspect the first failing step. Check CLI authentication, API limits, calendar completeness and activity markers. Wait for rate-limit reset or retry after GitHub finishes updating contributions. The collector retries temporary failures up to twice. For a rejected push, rerun against the latest branch or use the repository's required review process. Never force a generated update. If the snake renderer changes its dimensions or SVG vocabulary, review its pinned source and validator together before accepting the change.
 
-## Featured project badges
+## Selected Projects
 
-Edit PROJECTS in `scripts/projects.py` and run `python3 scripts/projects.py` to rebuild both themes and sizes. This changes only the badges and their links. The routine profile refresh validates the images and excludes the featured links from the additional repository list.
+Maintain the six bold Markdown links and descriptions by hand above the project details. Keep demos and team credits inside the details. The refresh excludes linked owned projects from the public inventory and edits only the two marked regions. A new public repository appears in the appropriate automatic list after GitHub indexes it and a refresh succeeds.

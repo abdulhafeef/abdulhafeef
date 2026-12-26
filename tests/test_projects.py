@@ -4,11 +4,9 @@ import re
 import sys
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import projects
 import refresh
 
 MD = (ROOT / "README.md").read_text()
@@ -18,41 +16,36 @@ EXPECTED = [
     ("abdulhafeef/built-it", "Built-It"),
     ("abdulhafeef/digital-seva-website", "Digital Seva"),
     ("mshareef-git/Osmium", "Osmium"),
-    ("abdulhafeef/omarchy-tsukiyo-theme", "Tsukiyo"),
+    ("abdulhafeef/omarchy-tsukiyo-theme", "Tsukiyo 月夜"),
     ("abdulhafeef/omarchy-milky-way-theme", "Milky Way"),
 ]
 
 
-class Badges(unittest.TestCase):
-    def test_links_and_alt(self):
-        anchors = re.findall(
-            r'<a href="https://github.com/([^"]+)"><picture>(.*?)</picture></a>',
-            SECTION,
-            re.DOTALL,
+class Projects(unittest.TestCase):
+    def test_independent_links(self):
+        links = re.findall(
+            r"\*\*\[([^]]+)\]\(https://github.com/([^)]+)\)\*\* — (.+)", SECTION
         )
-        self.assertEqual(len(anchors), 6)
-        for (repo, picture), (expected, title) in zip(anchors, EXPECTED):
-            self.assertEqual(repo, expected)
-            self.assertEqual(re.findall('alt="([^"]+)"', picture), [title])
-            self.assertEqual(picture.count("<img "), 1)
-            self.assertEqual(picture.count("<source "), 3)
+        self.assertEqual([(repo, title) for title, repo, _ in links], EXPECTED)
+        self.assertEqual(
+            links[3][2],
+            "I built the guided meditation feature for our four-person college project",
+        )
+        self.assertNotIn("<img", SECTION)
+        self.assertNotIn("assets/projects", MD)
+        self.assertFalse(list((ROOT / "assets/projects").glob("*.svg")))
 
-    def test_sources_and_graphics(self):
-        files, links = projects.generate()
-        self.assertIn(links, SECTION)
-        self.assertEqual(len(files), 24)
-        self.assertCountEqual(
-            re.findall(r'(?:src|srcset)="([^"]+)"', SECTION), files.keys()
+    def test_notes(self):
+        for link in (
+            "https://spendwise-ai-iota.vercel.app",
+            "https://digital-seva-website.pages.dev/",
+            "https://github.com/mshareef-git/Osmium/pull/3",
+            "https://github.com/mshareef-git/Osmium/pull/4",
+        ):
+            self.assertIn(f"]({link})", MD)
+        self.assertIn(
+            "five guided meditations with separate voice and ambient audio controls", MD
         )
-        for name, svg in files.items():
-            self.assertEqual((ROOT / name).read_text(), svg)
-            refresh.validate(svg)
-            root = ET.fromstring(svg)
-            self.assertEqual(
-                root.get("viewBox"), "0 0 148 44" if "-small-" in name else "0 0 216 50"
-            )
-            self.assertIsNotNone(root.find("{*}path"))
-            self.assertEqual(root.findtext("{*}title"), root.findtext("{*}text"))
 
     def test_discovery_preserves_curated_content(self):
         inventory = {
