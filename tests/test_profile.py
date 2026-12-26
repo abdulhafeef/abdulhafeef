@@ -295,8 +295,13 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 21)
-        self.assertEqual(sum(p.endswith("#still") for p in paths), 5)
+        self.assertEqual(len(paths), 33)
+        self.assertEqual(sum(p.endswith("#still") for p in paths), 1)
+        self.assertEqual(sum("-static" in p for p in paths), 8)
+        self.assertEqual(
+            {p.name for p in (ROOT / "assets/generated").iterdir()},
+            set(render.render(fixture())),
+        )
         paths = [p.split("#")[0] for p in paths]
         self.assertEqual(
             {p for p in paths if p.startswith("assets/generated/")},
@@ -307,7 +312,7 @@ class Output(unittest.TestCase):
                 refresh.validate((ROOT / path).read_text())
         self.assertEqual((ROOT / "assets/typing.svg").read_text(), typing_svg.typing())
 
-    def test_header(self):
+    def test_header_and_heading_sources(self):
         md = (ROOT / "README.md").read_text()
         self.assertIn(
             '<img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">',
@@ -321,6 +326,13 @@ class Output(unittest.TestCase):
             refresh.validate_header(data[:-1])
         self.assertEqual(typing_svg.LINES[0], "What if the outlier is the clue?")
         self.assertNotIn("Student", typing_svg.typing())
+        for key, slug, title in [
+            ("stats", "contributions--stats", "Contributions &amp; Stats"),
+            ("activity", "github-activity", "GitHub Activity"),
+        ]:
+            block = md.split(f'<a name="{slug}"></a>')[1].split("</h2>")[0]
+            self.assertIn(f'{key}-title-light.svg" alt="{title}"', block)
+            self.assertIn(f'{key}-title-dark.svg"', block)
 
     def test_dimensions(self):
         with self.assertRaises(ValueError):
@@ -349,8 +361,8 @@ class Output(unittest.TestCase):
         s = fixture()
         s["days"][D] = 0
         svg = render.render(s)["landscape-light.svg"]
-        self.assertEqual(svg.count("<use "), 365)
-        self.assertEqual(svg.count('class="rise"'), 364)
+        self.assertEqual(svg.count('href="#b'), 365)
+        self.assertEqual(svg.count('href="#b88"'), 364)
         self.assertIn("364 contributions", svg)
 
     def test_workflow_targets(self):
@@ -365,10 +377,11 @@ class Output(unittest.TestCase):
                     f"scripts/{module}.py"
                     for module in (
                         "activity",
+                        "calendar_art",
                         "collect",
                         "refresh",
                         "render",
-                        "terrain",
+                        "spectrum",
                     )
                 )
             self.assertEqual(workflow.count("  push:"), 1)

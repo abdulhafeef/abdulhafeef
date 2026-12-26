@@ -58,7 +58,13 @@
 
 </details>
 
-<h2 align="center">Contributions &amp; Stats</h2>
+<h2 align="center">
+  <a name="contributions--stats"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-title-dark.svg">
+    <img src="assets/generated/stats-title-light.svg" alt="Contributions &amp; Stats">
+  </picture>
+</h2>
 
 <p align="center">
   <picture>
@@ -81,7 +87,7 @@
   </picture>
 </p>
 
-<sub>Calendar totals include publicly shared restricted activity. Category counts reflect visible activity. The radar’s Repos axis counts repositories with qualifying commits.</sub>
+<sub>Calendar totals include publicly shared restricted activity. Commits, pull requests, issues and reviews count only visible activity. The radar’s Repos axis counts repositories with qualifying commits.</sub>
 
 </details>
 
@@ -93,19 +99,37 @@
 </picture>
 </p>
 
-<h2 align="center">GitHub Activity</h2>
+<h2 align="center">
+  <a name="github-activity"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-title-dark.svg">
+    <img src="assets/generated/activity-title-light.svg" alt="GitHub Activity">
+  </picture>
+</h2>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg#still">
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg#still">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/landscape-light.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-static-mobile-dark.svg">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/weekly-static-mobile-light.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-static-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/weekly-static-light.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-mobile-dark.svg">
+    <source media="(max-width: 960px)" srcset="assets/generated/weekly-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/weekly-dark.svg">
+    <img src="assets/generated/weekly-light.svg" width="100%" alt="Abdul Hafeef · public repositories, owned forks and contributions over the last 13 weeks">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-static-mobile-dark.svg">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/landscape-static-mobile-light.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-static-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/landscape-static-light.svg">
     <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg">
     <source media="(max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg">
-    <img src="assets/generated/landscape-light.svg" width="100%" alt="Abdul Hafeef · weekly contributions, annual 3D calendar, contribution radar, public code bytes, stars and forks received">
+    <img src="assets/generated/landscape-light.svg" width="100%" alt="Annual contribution calendar, activity radar and public language percentages">
   </picture>
+  <br>
+  <sub>Pillar height shows daily contributions. Colour is decorative.</sub>
 </p>
 
 <h2 align="center">Recent Activity</h2>

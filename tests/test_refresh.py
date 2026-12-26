@@ -257,6 +257,22 @@ class InventoryTests(unittest.TestCase):
                 README.replace("<!--END_SECTION:repositories-->", ""), {}
             )
 
+    def test_missing_calendar_preserves_previous_graphs(self):
+        with TemporaryDirectory() as d:
+            path = Path(d)
+            (path / "README.md").write_text(activity.START + activity.END)
+            s = fixture()
+            refresh.refresh(s, ["previous"], path)
+            files = {f: f.read_bytes() for f in path.rglob("*") if f.is_file()}
+            for day in (min(s["days"]), max(s["days"])):
+                incomplete = dict(s["days"])
+                del incomplete[day]
+                with self.assertRaises(ValueError):
+                    refresh.refresh({**s, "days": incomplete}, ["replacement"], path)
+                self.assertEqual(
+                    files, {f: f.read_bytes() for f in path.rglob("*") if f.is_file()}
+                )
+
     def test_deterministic_refresh_and_placement(self):
         s = fixture()
         s["inventory"] = {"example": info()}
@@ -301,7 +317,7 @@ class VisualTests(unittest.TestCase):
         self.assertLess(
             README.index("</details>", README.index("Contributions &amp; Stats")), pos
         )
-        self.assertLess(pos, README.index(">GitHub Activity</h2>"))
+        self.assertLess(pos, README.index('alt="GitHub Activity"'))
         self.assertEqual(
             README[:pos].count("<details>"), README[:pos].count("</details>")
         )
@@ -316,17 +332,34 @@ class VisualTests(unittest.TestCase):
             if not name.startswith("landscape"):
                 continue
             elements = ET.fromstring(svg)
-            self.assertNotIn(">MB<", svg)
-            donut = next(
-                g
-                for g in elements.findall(".//{*}g")
-                if any(t.text == "Code by measured bytes" for t in g.findall("{*}text"))
-            )
-            self.assertTrue(any(c.get("r") == "55" for c in donut.findall("{*}circle")))
-            for t in donut.findall("{*}text"):
-                self.assertFalse(
-                    13 < int(t.get("x")) < 123 and 53 < int(t.get("y")) < 163
-                )
+            self.assertNotRegex(svg.lower(), r"\b(?:mb|bytes?)\b")
+            arcs = [c for c in elements.findall(".//{*}circle") if c.get("r") == "47"]
+            self.assertEqual(len(arcs), 2)
+            for c in arcs:
+                self.assertEqual(c.get("fill"), "none")
+                x, y = float(c.get("cx")), float(c.get("cy"))
+                group = next(g for g in elements.iter() if c in g)
+                for t in group.findall("{*}text"):
+                    self.assertFalse(
+                        abs(float(t.get("x")) - x) < 47
+                        and abs(float(t.get("y")) - y) < 47
+                    )
+
+    def test_workflow_asset_allowlist(self):
+        workflow = (ROOT / ".github/workflows/profile.yml").read_text()
+        patterns = [
+            line.strip().removesuffix("\\").strip()
+            for line in workflow.splitlines()
+            if line.strip().startswith("assets/generated/")
+        ]
+        for pattern in patterns:
+            self.assertRegex(pattern, r"^assets/generated/[a-z{},.-]+\.svg$")
+        names = subprocess.check_output(
+            ["bash", "-c", "printf '%s\n' " + " ".join(patterns)], text=True
+        ).splitlines()
+        self.assertCountEqual(
+            names, ["assets/generated/" + f for f in render.render(fixture())]
+        )
 
     def test_staggered_schedules(self):
         for name, minute in [("profile", 17), ("snake", 37)]:

@@ -8,10 +8,11 @@ on:
     paths:
       - .github/workflows/profile.yml
       - scripts/activity.py
+      - scripts/calendar_art.py
       - scripts/collect.py
       - scripts/refresh.py
       - scripts/render.py
-      - scripts/terrain.py
+      - scripts/spectrum.py
 
 permissions: {}
 concurrency:
@@ -39,7 +40,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md assets/generated
+          git add -- README.md \
+            assets/generated/{overview,history,weekly,weekly-static,landscape,landscape-static}{,-mobile}-{dark,light}.svg \
+            assets/generated/{stats,activity}-title-{dark,light}.svg
           git diff --cached --quiet && exit 0
           git diff --cached --check
           git -c user.name='github-actions[bot]' \
