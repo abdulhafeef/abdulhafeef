@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="50" viewBox="0 0 216 50">
-  <title>SpendWise AI</title>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#0D1117"/>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#65E6A3" fill-opacity=".09" stroke="#65E6A3" stroke-opacity=".75" stroke-width="1.2"/>
-  <path transform="translate(35.0 13) scale(1.0000)" d="M19 8V5a2 2 0 0 0-2-2L5 5a3 3 0 0 0-2 3v10q0 3 3 3h13q2 0 2-2V10q0-2-2-2H3 M21 12h-5a2.5 2.5 0 0 0 0 5h5 M16.5 14.5h.2" fill="none" stroke="#65E6A3" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="69.0" y="30.95" font-family="system-ui, sans-serif" font-size="17" font-weight="600" textLength="112" lengthAdjust="spacingAndGlyphs" fill="#F0F6FC">SpendWise AI</text>
-</svg>

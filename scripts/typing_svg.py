@@ -5,7 +5,6 @@ from html import escape
 from refresh import ROOT, validate, write
 
 LINES = [
-    "AI & Data Science Student",
     "What if the outlier is the clue?",
     "Curiosity, translated into code.",
     "Finding patterns in the unexpected.",

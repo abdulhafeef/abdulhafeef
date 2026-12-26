@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Abdul Hafeef — Artificial Intelligence &amp; Data Science">
+  <img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">
   <br>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/typing.svg#still">
@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  I’m pursuing a <b>B.E. in Artificial Intelligence &amp; Data Science</b>.<br>
-  I like turning small questions into experiments I can run, break and share.
+  Fascinated by how machines learn, how patterns emerge, and how uncertainty shapes predictions.<br>
+  I turn mathematical intuition into computational experiments.
 </p>
 
 <p align="center">
@@ -26,45 +26,19 @@
   <img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Python, TypeScript, JavaScript, C, C++, Java, HTML, CSS, React, Node.js, Tailwind CSS, PyTorch, TensorFlow, OpenCV, Arduino, Raspberry Pi, MySQL, MongoDB, Docker, Linux, Bash, Git, GitHub and VS Code" />
 </p>
 
-<h2 align="center">Selected Projects</h2>
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/projects-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/projects-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/projects-light.svg"><img width="1000" alt="Projects" src="assets/projects/projects-dark.svg"></picture></p>
 
 <p align="center">
-  <a href="https://github.com/abdulhafeef/spendwise-ai"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/spendwise-ai-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/spendwise-ai-dark.svg">
-    <img src="assets/projects/spendwise-ai-light.svg" alt="SpendWise AI">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/built-it"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/built-it-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/built-it-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/built-it-dark.svg">
-    <img src="assets/projects/built-it-light.svg" alt="Built-It">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/digital-seva-website"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/digital-seva-website-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/digital-seva-website-dark.svg">
-    <img src="assets/projects/digital-seva-website-light.svg" alt="Digital Seva">
-  </picture></a>
-  <a href="https://github.com/mshareef-git/Osmium"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/osmium-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/osmium-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/osmium-dark.svg">
-    <img src="assets/projects/osmium-light.svg" alt="Osmium">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-tsukiyo-theme-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-tsukiyo-theme-dark.svg">
-    <img src="assets/projects/omarchy-tsukiyo-theme-light.svg" alt="Tsukiyo">
-  </picture></a>
-  <a href="https://github.com/abdulhafeef/omarchy-milky-way-theme"><picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-small-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/projects/omarchy-milky-way-theme-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/omarchy-milky-way-theme-dark.svg">
-    <img src="assets/projects/omarchy-milky-way-theme-light.svg" alt="Milky Way">
-  </picture></a>
+<a href="https://github.com/abdulhafeef/spendwise-ai"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/spendwise-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/spendwise-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/spendwise-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/spendwise-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/spendwise-fit-light.svg"><img alt="SpendWise AI — See where your money goes across wallets and budgets." src="assets/projects/spendwise-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/built-it"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/built-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/built-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/built-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/built-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/built-fit-light.svg"><img alt="Built-It — Learn Python as you build and run a city." src="assets/projects/built-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/digital-seva-website"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/seva-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/seva-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/seva-fit-light.svg"><img alt="Digital Seva — Find application guides in Kannada and English." src="assets/projects/seva-fit-dark.svg"></picture></a>
+</p>
+
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/open-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/open-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/open-light.svg"><img width="1000" alt="Open source" src="assets/projects/open-dark.svg"></picture></p>
+
+<p align="center">
+<a href="https://github.com/mshareef-git/Osmium"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/osmium-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/osmium-compact-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/osmium-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/osmium-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/osmium-fit-light.svg"><img alt="Osmium — I built the meditation feature for our four-person project." src="assets/projects/osmium-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/tsukiyo-compact-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/tsukiyo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-fit-light.svg"><img alt="Tsukiyo 月夜 — A moonlit theme for Omarchy, with a lavender palette." src="assets/projects/tsukiyo-fit-dark.svg"></picture></a>
 </p>
 
 <details>
@@ -74,18 +48,23 @@
 - **[Built-It](https://github.com/abdulhafeef/built-it)** · Solve Python challenges to grow an isometric city in the browser.
 - **[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** · Find document checklists and ask application questions in English or Kannada. [Live site](https://digital-seva-website.pages.dev/)
 - **[Tsukiyo](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** · An Omarchy theme pairing midnight navy and lavender with painterly wallpapers.
-- **[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** · A second Omarchy theme brings gold highlights to a deep night sky.
 - **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
 
 <!--START_SECTION:repositories-->
-**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project)
+**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project) · [omarchy-milky-way-theme](https://github.com/abdulhafeef/omarchy-milky-way-theme)
 
 **Public forks** · [NOVEN](https://github.com/abdulhafeef/NOVEN) · [NOVNN](https://github.com/abdulhafeef/NOVNN)
 <!--END_SECTION:repositories-->
 
 </details>
 
-<h2 align="center">Contributions &amp; Stats</h2>
+<h2 align="center">
+  <a name="contributions--stats"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-title-dark.svg">
+    <img src="assets/generated/stats-title-light.svg" alt="Contributions &amp; Stats">
+  </picture>
+</h2>
 
 <p align="center">
   <picture>
@@ -108,31 +87,50 @@
   </picture>
 </p>
 
-<sub>Calendar totals include publicly shared restricted activity. Category counts reflect visible activity. The radar’s Repos axis counts repositories with qualifying commits.</sub>
+<sub>Calendar totals include publicly shared restricted activity. Commits, pull requests, issues and reviews count only visible activity. The radar’s Repos axis counts repositories with qualifying commits.</sub>
 
 </details>
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg" width="100%">
-</picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark-static.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-static.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake-dark.svg">
+    <img src="https://raw.githubusercontent.com/abdulhafeef/abdulhafeef/output/github-contribution-grid-snake.svg" width="100%" alt="365 days of contributions with a snake collecting active days">
+  </picture>
 </p>
 
-<h2 align="center">GitHub Activity</h2>
+<h2 align="center">
+  <a name="github-activity"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-title-dark.svg">
+    <img src="assets/generated/activity-title-light.svg" alt="GitHub Activity">
+  </picture>
+</h2>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg#still">
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg#still">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/landscape-light.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-static-mobile-dark.svg">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/weekly-static-mobile-light.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-static-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/weekly-static-light.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/weekly-mobile-dark.svg">
+    <source media="(max-width: 960px)" srcset="assets/generated/weekly-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/weekly-dark.svg">
+    <img src="assets/generated/weekly-light.svg" width="100%" alt="Abdul Hafeef · public repositories, owned forks and contributions over the last 13 weeks">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-static-mobile-dark.svg">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 960px)" srcset="assets/generated/landscape-static-mobile-light.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-static-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/landscape-static-light.svg">
     <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="assets/generated/landscape-mobile-dark.svg">
     <source media="(max-width: 960px)" srcset="assets/generated/landscape-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/generated/landscape-dark.svg">
-    <img src="assets/generated/landscape-light.svg" width="100%" alt="Abdul Hafeef · weekly contributions, annual 3D calendar, contribution radar, public code bytes, stars and forks received">
+    <img src="assets/generated/landscape-light.svg" width="100%" alt="Annual contribution calendar, activity radar and public language percentages">
   </picture>
+  <br>
+  <sub>Pillar height shows daily contributions. Colour is decorative.</sub>
 </p>
 
 <h2 align="center">Recent Activity</h2>
@@ -148,9 +146,7 @@
 8. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
 <!--END_SECTION:activity-->
 
-<p align="center"><i>Thanks for stopping by. There’s always another question worth following.</i></p>
-
-<img src="assets/footer.svg" width="100%" alt="">
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-still-light.svg"><source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/footer/footer-compact-still-dark.svg"><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/footer/footer-compact-dark.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-still-light.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer/footer-still-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer/footer-light.svg"><img width="1000" alt="Thanks for stopping by. One outlier can change the question." src="assets/footer/footer-dark.svg"></picture></p>
 
 <p align="center">
   <sub>Template design inspired by <a href="https://github.com/zyh3699">© Zephyr Zhong (zyh3699)</a></sub>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="50" viewBox="0 0 216 50">
-  <title>Tsukiyo</title>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#FFFFFF"/>
-  <rect x="4" y="4" width="208" height="42" rx="11" fill="#7140B3" fill-opacity=".09" stroke="#7140B3" stroke-opacity=".75" stroke-width="1.2"/>
-  <path transform="translate(60.0 13) scale(1.0000)" d="M10 3a9.4 9.4 0 1 0 11 12A8.4 8.4 0 0 1 10 3ZM18 2l.9 3.1L22 6l-3.1.9L18 10l-.9-3.1L14 6l3.1-.9Z" fill="none" stroke="#7140B3" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="94.0" y="30.95" font-family="system-ui, sans-serif" font-size="17" font-weight="600" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#172333">Tsukiyo</text>
-</svg>

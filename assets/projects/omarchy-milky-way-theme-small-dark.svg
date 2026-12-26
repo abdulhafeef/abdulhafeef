@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148" height="44" viewBox="0 0 148 44">
-  <title>Milky Way</title>
-  <rect x="4" y="4" width="140" height="36" rx="11" fill="#0D1117"/>
-  <rect x="4" y="4" width="140" height="36" rx="11" fill="#8995FF" fill-opacity=".09" stroke="#8995FF" stroke-opacity=".75" stroke-width="1.2"/>
-  <path transform="translate(26.5 12) scale(0.8333)" d="M3 17C-1 10 16 3 17 10C18 15 7 18 9 12C10 9 16 9 15 12C13 18 3 16 6 10M21 7C25 14 8 22 6 15M18 18v4m-2-2h4M5 2v3M3.5 3.5h3" fill="none" stroke="#8995FF" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="53.5" y="26.90" font-family="system-ui, sans-serif" font-size="14" font-weight="600" textLength="68" lengthAdjust="spacingAndGlyphs" fill="#F0F6FC">Milky Way</text>
-</svg>

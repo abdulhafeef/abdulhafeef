@@ -80,6 +80,13 @@ class Data(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect.normalize(c, D, D)
 
+    def test_padded_future_day(self):
+        c = collection()
+        c["contributionCalendar"]["weeks"][0]["contributionDays"].append(
+            {"date": str(D + collect.DAY), "contributionCount": 800}
+        )
+        self.assertEqual(collect.normalize(c, D, D)[0], {D: 7})
+
     def test_missing_day(self):
         with self.assertRaises(ValueError):
             collect.normalize(collection(), D, D + collect.DAY)
@@ -278,6 +285,8 @@ class Output(unittest.TestCase):
             '<use href="#missing"/>',
             "<script/>",
             "<image/>",
+            "<style>@import 'external.css'</style>",
+            '<g fill="url(https://example.org)"/>',
         ):
             with self.assertRaises(ValueError):
                 refresh.validate(render.card(12, data, render.LIGHT))
@@ -286,19 +295,44 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
+        self.assertEqual(len(paths), 78)
+        self.assertEqual(sum(p.endswith("#still") for p in paths), 1)
+        self.assertEqual(sum("-static" in p for p in paths), 8)
         self.assertEqual(
-            len([p for p in paths if not p.startswith("assets/projects/")]), 21
+            {p.name for p in (ROOT / "assets/generated").iterdir()},
+            set(render.render(fixture())),
         )
-        self.assertEqual(len(paths), 45)
-        self.assertEqual(sum(p.endswith("#still") for p in paths), 5)
         paths = [p.split("#")[0] for p in paths]
         self.assertEqual(
             {p for p in paths if p.startswith("assets/generated/")},
             {"assets/generated/" + name for name in render.render(fixture())},
         )
         for path in paths:
-            refresh.validate((ROOT / path).read_text())
+            if path.endswith(".svg"):
+                refresh.validate((ROOT / path).read_text(), fit="-fit-" in path)
         self.assertEqual((ROOT / "assets/typing.svg").read_text(), typing_svg.typing())
+
+    def test_header_and_heading_sources(self):
+        md = (ROOT / "README.md").read_text()
+        self.assertIn(
+            '<img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">',
+            md,
+        )
+        self.assertNotIn("header.svg", md)
+        data = (ROOT / "assets/header.png").read_bytes()
+        refresh.validate_header(data)
+        self.assertEqual(int.from_bytes(data[16:20]), 3 * int.from_bytes(data[20:24]))
+        with self.assertRaises(ValueError):
+            refresh.validate_header(data[:-1])
+        self.assertEqual(typing_svg.LINES[0], "What if the outlier is the clue?")
+        self.assertNotIn("Student", typing_svg.typing())
+        for key, slug, title in [
+            ("stats", "contributions--stats", "Contributions &amp; Stats"),
+            ("activity", "github-activity", "GitHub Activity"),
+        ]:
+            block = md.split(f'<a name="{slug}"></a>')[1].split("</h2>")[0]
+            self.assertIn(f'{key}-title-light.svg" alt="{title}"', block)
+            self.assertIn(f'{key}-title-dark.svg"', block)
 
     def test_dimensions(self):
         with self.assertRaises(ValueError):
@@ -327,8 +361,8 @@ class Output(unittest.TestCase):
         s = fixture()
         s["days"][D] = 0
         svg = render.render(s)["landscape-light.svg"]
-        self.assertEqual(svg.count("<use "), 365)
-        self.assertEqual(svg.count('class="rise"'), 364)
+        self.assertEqual(svg.count('href="#b'), 365)
+        self.assertEqual(svg.count('href="#b88"'), 364)
         self.assertIn("364 contributions", svg)
 
     def test_workflow_targets(self):
@@ -343,11 +377,17 @@ class Output(unittest.TestCase):
                     f"scripts/{module}.py"
                     for module in (
                         "activity",
+                        "calendar_art",
                         "collect",
                         "refresh",
                         "render",
-                        "terrain",
+                        "spectrum",
                     )
+                )
+            else:
+                allowed.extend(
+                    f"scripts/{module}.py"
+                    for module in ("calendar_art", "collect", "refresh", "snake", "snk")
                 )
             self.assertEqual(workflow.count("  push:"), 1)
             self.assertEqual(
