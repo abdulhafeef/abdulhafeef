@@ -32,6 +32,17 @@ class Projects(unittest.TestCase):
         self.assertEqual(SECTION.count("</picture></a>"), 5)
         self.assertIn('alt="Open source"', SECTION)
 
+    def test_responsive_card_sources(self):
+        cards = re.findall(r'<a href="[^"]+"><picture>(.*?)</picture></a>', SECTION)
+        self.assertEqual(len(cards), 5)
+        for index, card in enumerate(cards):
+            self.assertNotIn("min-width", card)
+            self.assertEqual(card.count("(max-width: 680px)"), 2)
+            for theme in ("light", "dark"):
+                path = re.search(rf"assets/projects/[a-z]+-fit-{theme}\.svg", card)[0]
+                width = 263 if index < 3 else 397
+                self.assertIn(f'width="{width}"', (ROOT / path).read_text())
+
     def test_footer(self):
         footer = MD.split("<!--END_SECTION:activity-->")[1]
         self.assertIn("One outlier can change the question.", footer)

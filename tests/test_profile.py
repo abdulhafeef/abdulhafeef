@@ -295,7 +295,7 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 78)
+        self.assertEqual(len(paths), 68)
         self.assertEqual(sum(p.endswith("#still") for p in paths), 1)
         self.assertEqual(sum("-static" in p for p in paths), 8)
         self.assertEqual(
