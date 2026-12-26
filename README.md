@@ -146,9 +146,7 @@
 8. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
 <!--END_SECTION:activity-->
 
-<p align="center"><i>Thanks for stopping by. There’s always another question worth following.</i></p>
-
-<img src="assets/footer.svg" width="100%" alt="">
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-still-light.svg"><source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/footer/footer-compact-still-dark.svg"><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/footer/footer-compact-dark.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-still-light.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer/footer-still-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer/footer-light.svg"><img width="1000" alt="Thanks for stopping by. One outlier can change the question." src="assets/footer/footer-dark.svg"></picture></p>
 
 <p align="center">
   <sub>Template design inspired by <a href="https://github.com/zyh3699">© Zephyr Zhong (zyh3699)</a></sub>

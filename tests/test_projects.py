@@ -32,6 +32,18 @@ class Projects(unittest.TestCase):
         self.assertEqual(SECTION.count("</picture></a>"), 5)
         self.assertIn('alt="Open source"', SECTION)
 
+    def test_footer(self):
+        footer = MD.split("<!--END_SECTION:activity-->")[1]
+        self.assertIn("One outlier can change the question.", footer)
+        self.assertNotIn("assets/footer.svg", MD)
+        self.assertLess(footer.index("assets/footer/"), footer.index("zyh3699"))
+        for path in (ROOT / "assets/footer").glob("*.svg"):
+            svg = path.read_text()
+            if "still" in path.name:
+                self.assertNotRegex(svg, r"@keyframes|animation|<animate")
+            else:
+                self.assertIn("@keyframes", svg)
+
     def test_notes(self):
         for link in (
             "https://spendwise-ai-iota.vercel.app",
