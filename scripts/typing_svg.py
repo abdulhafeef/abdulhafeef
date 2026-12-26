@@ -44,12 +44,12 @@ def typing():
     tracks = [timeline(line) for line in LINES]
     total = sum(track[0] for track in tracks)
     style = [
-        """svg{color:#6944b5}text{font:600 20px ui-monospace,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}
-    @media(prefers-color-scheme:dark){svg{color:#b69cff}}
+        """svg{color:#006E5B}text{font:600 20px ui-monospace,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}
+    .block{fill:#955000}
+    @media(prefers-color-scheme:dark){svg{color:#6EE1BD}.block{fill:#FFCA60}}
     @media(prefers-reduced-motion:no-preference){
     @supports (x:1px){
-    .still{display:none}.motion{display:inline}.block{fill:#b69cff}
-    @media(prefers-color-scheme:light){.block{stroke:#6844b5;stroke-width:.7}}
+    .still{display:none}.motion{display:inline}
     """.rstrip()
     ]
     body = []
