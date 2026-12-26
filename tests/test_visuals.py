@@ -1,15 +1,17 @@
 """Regression checks on rendered calendar and chart marks."""
 
+import itertools
 import sys
 import unittest
+from colorsys import rgb_to_hsv
 from datetime import date
 from pathlib import Path
+from random import Random
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from calendar_art import DARK, LIGHT, stats_svg
-from spectrum import DAY as ONE
+from calendar_art import DARK, LIGHT, ONE, calendar_data, route, snake_svg, stats_svg
 from spectrum import heading_svg, landscape_svg, radar, weekly_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -25,6 +27,112 @@ class ProfileArt(unittest.TestCase):
             "public_repos": 9,
             "owned_forks": 2,
         }
+
+    def test_pigments_belong_to_the_grid_not_the_snake(self):
+        for light in (False, True):
+            blank = {k: 0 for k in self.days}
+            for i in range(9):
+                blank[self.end - i * ONE] = 1
+            cells = calendar_data(blank, self.end, light)
+            active = [c for c in cells if c[3]]
+            self.assertEqual(len({c[4] for c in cells}), 53)
+            self.assertEqual(len({c[5] for c in active}), 9)
+            self.assertTrue(all(c[4] == c[5] for c in cells if c[3] == 0))
+            # In the static file there is no snake to contribute any colours.
+            static = ET.fromstring(
+                snake_svg(blank, self.end, light=light, animate=False)
+            )
+            dots = [
+                r.get("fill")
+                for r in static.iter(SVG + "rect")
+                if r.get("class", "").startswith("day ")
+            ]
+            self.assertEqual(dots, [c[5] for c in active])
+
+    def test_clustered_days_follow_the_spectrum(self):
+        # Hue in degrees, unwrapped through red. The trail never contributes.
+        for n in (1, 2, 3, 9):
+            daily = {self.end - i * ONE: int(i < n) for i in range(365)}
+            for light in (True, False):
+                for animate in (False, True):
+                    root = ET.fromstring(
+                        snake_svg(daily, self.end, light=light, animate=animate)
+                    )
+                    tiles = root.findall(SVG + "rect")
+                    base = [r for r in tiles if not r.get("class")]
+                    self.assertEqual(
+                        [r.findtext(SVG + "title") for r in base],
+                        [f"{d} · {daily[d]}" for d in sorted(daily)],
+                    )
+                    self.assertEqual(len({r.get("fill") for r in base}), 53)
+                    active = [r for r in tiles if r.get("class", "").startswith("day ")]
+                    hues = []
+                    for r in active:
+                        hue = 360 * rgb_to_hsv(*bytes.fromhex(r.get("fill")[1:]))[0]
+                        hues.append(hue - 360 if hue > 310 else hue)
+                    self.assertEqual(len(hues), n)
+                    if n > 1:
+                        self.assertTrue(240 < hues[0] < 285 and -40 < hues[-1] < 0)
+                        self.assertTrue(all(a > b for a, b in itertools.pairwise(hues)))
+                    if n == 9:
+                        for hue, expected in zip(
+                            hues,
+                            [250, 222, 200, 185, 156, 88, 48, 21, -20],
+                            strict=True,
+                        ):
+                            self.assertAlmostEqual(hue, expected, delta=8)
+
+    def test_one_dot_per_day_and_bar_matches_marks(self):
+        for light in (True, False):
+            doc = ET.fromstring(snake_svg(self.days, self.end, light=light))
+            marks = [
+                r
+                for r in doc.iter(SVG + "rect")
+                if r.get("class", "").startswith("day ")
+            ]
+            bar = [
+                r
+                for r in doc.iter(SVG + "rect")
+                if r.get("class", "").startswith("bar ")
+            ]
+            self.assertEqual(len(marks), sum(v > 0 for v in self.days.values()))
+            self.assertEqual(len({(r.get("x"), r.get("y")) for r in marks}), len(marks))
+            self.assertEqual(len(marks), len(bar))
+            self.assertEqual(
+                sorted(r.get("fill") for r in bar), sorted(r.get("fill") for r in marks)
+            )
+            self.assertAlmostEqual(
+                sum(float(r.get("width")) - 0.2 for r in bar), 950, delta=0.05
+            )
+
+    def test_valid_routes(self):
+        rng = Random(34)
+        for weekday in range(7):
+            d = self.end - weekday * ONE
+            for threshold in (0, 0.01, 0.1, 0.5, 0.97, 1):
+                daily = {d - i * ONE: int(rng.random() < threshold) for i in range(365)}
+                cells = calendar_data(daily, d)
+                moves = route(cells)
+                self.assertEqual(len(moves), len(set(moves)))
+                self.assertTrue(
+                    all(
+                        abs(x - X) + abs(y - Y) == 1
+                        for (x, y), (X, Y) in itertools.pairwise(moves)
+                    )
+                )
+                self.assertTrue({(x, y) for x, y, _, n, *_ in cells if n} <= set(moves))
+                self.assertEqual(len({(x, y) for x, y, *_ in cells}), 365)
+
+    def test_degenerate_cases(self):
+        for n in (0, 1, 10**6):
+            daily = {k: n for k in self.days}
+            doc = snake_svg(daily, self.end)
+            ET.fromstring(doc)
+            self.assertEqual("crawl" in doc, bool(n))
+            self.assertEqual(doc.count('class="day '), 365 if n else 0)
+        del self.days[self.end]
+        with self.assertRaises(ValueError):
+            snake_svg(self.days, self.end)
 
     def test_no_sample_data_or_card_in_stats(self):
         for light in (False, True):
@@ -53,6 +161,7 @@ class ProfileArt(unittest.TestCase):
                 self.assertIn('mask="url(#under)"', line)
                 for static in (
                     still,
+                    snake_svg(self.days, self.end, light=light, animate=False),
                     landscape_svg(
                         self.days,
                         self.end,
@@ -78,3 +187,17 @@ class ProfileArt(unittest.TestCase):
             self.assertEqual(
                 (float(dots[3].get("cx")), float(dots[3].get("cy"))), (100, 100)
             )
+
+    def test_output_is_deterministic(self):
+        self.assertEqual(
+            snake_svg(self.days, self.end),
+            snake_svg(dict(reversed(list(self.days.items()))), self.end),
+        )
+        self.assertEqual(
+            weekly_svg(self.days, self.end, **self.data),
+            weekly_svg(self.days, self.end, **self.data),
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

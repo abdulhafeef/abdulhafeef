@@ -1,11 +1,9 @@
 """Offline regressions for the public repository index, events and SVG publishing."""
 
-import base64
-import os
+import json
 import re
 import subprocess
 import sys
-import textwrap
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -19,15 +17,12 @@ import activity
 import collect
 import refresh
 import render
+import snake
 from test_profile import fixture
 
 USER = collect.USER
 README = (ROOT / "README.md").read_text()
 SNAKE = (ROOT / ".github/workflows/snake.yml").read_text()
-PALETTES = {
-    "LIGHT": "#5222a4 #d6e0f2 #b298f1 #746be5 #4487ec #0ca5cf",
-    "DARK": "#c4b5fd #26345e #7955d9 #8b9fff #629df8 #22c8e5",
-}
 
 
 def event(repo, kind, day, **payload):
@@ -321,11 +316,14 @@ class VisualTests(unittest.TestCase):
         self.assertEqual(
             README[:pos].count("<details>"), README[:pos].count("</details>")
         )
-        for name, suffix in [("light", ""), ("dark", "-dark")]:
-            self.assertIn(
-                f'media="(prefers-color-scheme: {name})" srcset="https://raw.githubusercontent.com/{USER}/{USER}/output/github-contribution-grid-snake{suffix}.svg"',
-                blocks[0],
-            )
+        prefix = (
+            f"https://raw.githubusercontent.com/{USER}/{USER}/output/{snake.PREFIX}"
+        )
+        self.assertEqual(
+            re.findall(r'(?:src|srcset)="([^"]+)"', blocks[0]),
+            [prefix + s + ".svg" for s in ("-dark-static", "-static", "-dark", "")],
+        )
+        self.assertEqual(blocks[0].count("prefers-reduced-motion: reduce"), 2)
 
     def test_empty_donut_center(self):
         for name, svg in render.render(fixture()).items():
@@ -368,59 +366,72 @@ class VisualTests(unittest.TestCase):
             self.assertIn("workflow_dispatch:", yaml)
             self.assertIn("cancel-in-progress: false", yaml)
 
-    def test_svg_palette_gate(self):
-        # Exercise the exact isolated validator with representative snk CSS.
-        validator = textwrap.dedent(
-            SNAKE.split("python3 -I - <<'PY'\n")[1].split("\n          PY")[0]
+    def test_output_branch(self):
+        self.assertNotIn("Platane", SNAKE)
+        self.assertIn("scripts/snake.py collect", SNAKE)
+        self.assertIn("source/scripts/snake.py render output", SNAKE)
+        self.assertIn(
+            "git add -- github-contribution-grid-snake{,-dark}{,-static}.svg", SNAKE
         )
-        env = {}
-        for k, colors in PALETTES.items():
-            body, *dots = colors.split()
-            self.assertIn(f"color_snake={body}&color_dots=" + ",".join(dots), SNAKE)
-            css = (
-                ":root{--cs:"
-                + body
-                + ";--ce:"
-                + dots[0]
-                + ";"
-                + ";".join(f"--c{i}:{c}" for i, c in enumerate(dots))
-                + "}"
-            )
-            css += ".s{fill:var(--cs)}.c{fill:var(--ce)}.c.c1{fill:var(--c1)}.u.u1{fill:var(--c1)}@keyframes s0{}"
-            svg = (
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 880 192"><style>'
-                + css
-                + "</style>"
-                + "<rect/>" * 365
-                + "</svg>"
-            )
-            env[k] = base64.b64encode(svg.encode()).decode()
-        with TemporaryDirectory() as directory:
-
-            def check(data):
-                return subprocess.run(
-                    [sys.executable, "-I", "-c", validator],
-                    cwd=directory,
-                    env={**os.environ, **data},
-                    capture_output=True,
-                    check=False,
-                ).returncode
-
-            self.assertEqual(check(env), 0)
-            old = (
-                Path(directory) / "github-contribution-grid-snake-dark.svg"
-            ).read_bytes()
-            for bad in [
-                old.replace(b"#7955d9", b"#01311f"),
-                old.replace(b"#c4b5fd", b"purple"),
-                old.replace(b"var(--c1)", b"green"),
-            ]:
-                self.assertNotEqual(
-                    check(dict(env, DARK=base64.b64encode(bad).decode())), 0
-                )
+        days = fixture()["days"]
+        with patch("snake.calendar", return_value=(days, [])):
+            data = snake.snapshot()
+        with TemporaryDirectory() as d:
+            directory = Path(d)
+            (directory / "ocean.gif").write_bytes(b"keep")
+            snake.publish(data, directory)
+            before = {p.name: p.read_bytes() for p in directory.iterdir()}
+            self.assertEqual(before["ocean.gif"], b"keep")
             self.assertEqual(
-                (
-                    Path(directory) / "github-contribution-grid-snake-dark.svg"
-                ).read_bytes(),
-                old,
+                set(before) - {"ocean.gif"},
+                set(re.findall(r'output/([^"]+\.svg)', README)),
             )
+            for name, svg in before.items():
+                if name.endswith(".svg"):
+                    snake.validate_calendar(
+                        svg.decode(),
+                        days,
+                        max(days),
+                        "-dark" not in name,
+                        "-static" not in name,
+                    )
+            bad = json.loads(data)
+            bad.pop(min(bad))
+            with self.assertRaises(ValueError):
+                snake.publish(json.dumps(bad), directory)
+            with (
+                patch("snake.snake_svg", return_value="<svg/>"),
+                self.assertRaises(ValueError),
+            ):
+                snake.publish(data, directory)
+            self.assertEqual(
+                before, {p.name: p.read_bytes() for p in directory.iterdir()}
+            )
+
+    def test_svg_palette_gate(self):
+        days = dict.fromkeys(fixture()["days"], 0)
+        end = max(days)
+        for n in range(9):
+            days[end - n * collect.DAY] = 1
+        for light in (True, False):
+            for animate in (True, False):
+                svg = snake.snake_svg(days, end, light=light, animate=animate)
+                snake.validate_calendar(svg, days, end, light, animate)
+                for kind in ["day", "base"] + (["bar"] if animate else []):
+                    for color in ("#629df8", "#39d353"):
+                        root = ET.fromstring(svg)
+                        for r in root.findall(".//{*}rect"):
+                            if (
+                                kind == "base"
+                                and r.get("width") == "14"
+                                and not r.get("class")
+                            ) or r.get("class", "").startswith(kind + " "):
+                                r.set("fill", color)
+                        with self.assertRaises(ValueError):
+                            snake.validate_calendar(
+                                ET.tostring(root, encoding="unicode"),
+                                days,
+                                end,
+                                light,
+                                animate,
+                            )

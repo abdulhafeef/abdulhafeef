@@ -384,6 +384,11 @@ class Output(unittest.TestCase):
                         "spectrum",
                     )
                 )
+            else:
+                allowed.extend(
+                    f"scripts/{module}.py"
+                    for module in ("calendar_art", "collect", "refresh", "snake")
+                )
             self.assertEqual(workflow.count("  push:"), 1)
             self.assertEqual(
                 workflow.split("  push:\n")[1].split("\n\n")[0].splitlines(),

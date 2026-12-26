@@ -7,6 +7,10 @@ on:
     branches: [main]
     paths:
       - .github/workflows/snake.yml
+      - scripts/calendar_art.py
+      - scripts/collect.py
+      - scripts/refresh.py
+      - scripts/snake.py
 
 permissions: {}
 concurrency:
@@ -14,29 +18,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render:
+  collect:
     if: github.repository == 'abdulhafeef/abdulhafeef' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
-      light: ${{ steps.pack.outputs.light }}
-      dark: ${{ steps.pack.outputs.dark }}
+      calendar: ${{ steps.days.outputs.calendar }}
     steps:
-      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          github_user_name: abdulhafeef
-          outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#5222a4&color_dots=#d6e0f2,#b298f1,#746be5,#4487ec,#0ca5cf
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#c4b5fd&color_dots=#26345e,#7955d9,#8b9fff,#629df8,#22c8e5
-      - id: pack
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests
+      - id: days
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "light=$(base64 -w0 dist/github-contribution-grid-snake.svg)" >> "$GITHUB_OUTPUT"
-          echo "dark=$(base64 -w0 dist/github-contribution-grid-snake-dark.svg)" >> "$GITHUB_OUTPUT"
+          calendar=$(python3 -B scripts/snake.py collect)
+          echo "calendar=$calendar" >> "$GITHUB_OUTPUT"
 
   publish:
-    needs: render
+    needs: collect
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -44,58 +47,25 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: output
+          path: source
           persist-credentials: false
-      - name: Validate both images before copying
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: output
+          path: output
+          persist-credentials: false
+      - name: Render and verify both themes and static variants
         env:
-          LIGHT: ${{ needs.render.outputs.light }}
-          DARK: ${{ needs.render.outputs.dark }}
-        run: |
-          python3 -I - <<'PY'
-          import base64, os, pathlib, re, xml.etree.ElementTree as ET
-          expected = {
-              'LIGHT': ['#5222a4', '#d6e0f2', '#b298f1', '#746be5', '#4487ec', '#0ca5cf'],
-              'DARK': ['#c4b5fd', '#26345e', '#7955d9', '#8b9fff', '#629df8', '#22c8e5'],
-          }
-          files = {}
-          for key, suffix in [('LIGHT', ''), ('DARK', '-dark')]:
-              data = base64.b64decode(os.environ[key], validate=True)
-              root = ET.fromstring(data)
-              if root.get('viewBox') not in ('-16 -32 880 192', '-16 -32 896 192') or len(root) < 365:
-                  raise ValueError('Incomplete calendar')
-              for node in root.iter():
-                  if node.tag not in {'{http://www.w3.org/2000/svg}'+t for t in ['svg','style','desc','rect']}:
-                      raise ValueError('Unexpected element')
-                  if any(k.lower().startswith('on') or k.endswith('href') for k in node.attrib):
-                      raise ValueError('Unexpected SVG attribute')
-              if b'@keyframes' not in data or re.search(rb'url\s*\(|@import', data, re.I):
-                  raise ValueError('Unexpected animation')
-              css = root.findtext('{http://www.w3.org/2000/svg}style', '').lower()
-              colors = dict(re.findall(r'--(cs|ce|c[0-4]):([^;}]+)', css))
-              body, *cells = expected[key]
-              if colors.get('cs') != body or colors.get('ce') != cells[0] or any(
-                  colors.get(f'c{i}') != color for i, color in enumerate(cells)
-              ):
-                  raise ValueError('Unexpected snake palette')
-              if 'fill:var(--cs)' not in css or 'fill:var(--ce)' not in css:
-                  raise ValueError('Missing snake or grid')
-              for kind in ('c', 'u'):
-                  rules = re.findall(rf'\.{kind}\.{kind}\d+\{{fill:([^;}}]+)', css)
-                  if not rules or any(not re.fullmatch(r'var\(--c[1-4]\)', fill) for fill in rules):
-                      raise ValueError('Unexpected cell or collection bar color')
-              files[pathlib.Path(f'github-contribution-grid-snake{suffix}.svg')] = data
-          for path, data in files.items():
-              temp = path.with_suffix('.tmp')
-              with temp.open('xb') as f:
-                  f.write(data)
-              temp.replace(path)
-          PY
-      - name: Update only the two existing SVGs
+          CALENDAR: ${{ needs.collect.outputs.calendar }}
+        run: python3 -B source/scripts/snake.py render output <<< "$CALENDAR"
+      - name: Update only the four calendar graphics
+        working-directory: output
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg
+          git add -- github-contribution-grid-snake{,-dark}{,-static}.svg
           git diff --cached --quiet && exit 0
+          git diff --cached --check
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m 'Refresh contribution snake'

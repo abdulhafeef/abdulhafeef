@@ -53,6 +53,7 @@ def validate(svg):
         raise ValueError("Unknown reference")
     if len(root) < 2 or re.search(r'"C\d_"', svg):
         raise ValueError("Incomplete SVG")
+    return root
 
 
 def write(path, data):
