@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from math import sqrt
 
+from snk import HOME, first_hits, route
+
 DARK = ("#bd94ff", "#39d6ef", "#ffd458", "#ff7973")
 LIGHT = ("#7841c6", "#007993", "#995305", "#c9324c")
 BAND = (
@@ -120,86 +122,39 @@ def calendar_data(daily, end, light=False):
     return cells
 
 
-def route(cells):
-    """Visit active cells once by week, moving one orthogonal tile per step."""
-    by_week = {}
-    for x, y, _, n, *_ in cells:
-        if n:
-            by_week.setdefault(x, []).append(y)
-    moves = [(-2, 3)]
-    for x in range(-1, 56):
-        y = moves[-1][1]
-        marks = by_week.get(x, [])
-        if marks:
-            # Enter the nearer extreme row through the previous empty column
-            # when possible. A spare outside lane avoids reversing over the tail.
-            lo, hi = min(marks), max(marks)
-            first = lo if abs(y - lo) <= abs(y - hi) else hi
-            if y != first:
-                lane = x - 1
-                if lane in by_week:
-                    # Walk the full previous column in the same direction instead.
-                    first = y
-                else:
-                    sign = 1 if first > y else -1
-                    for row in range(y + sign, first + sign, sign):
-                        moves.append((lane, row))
-            y = first
-        moves.append((x, y))
-        if marks:
-            # Consecutive occupied columns exit at the edge towards the next week.
-            if y <= lo:
-                target = hi
-                if x + 1 in by_week:
-                    target = max(target, max(by_week[x + 1]))
-            else:
-                target = lo
-                if x + 1 in by_week:
-                    target = min(target, min(by_week[x + 1]))
-            sign = 1 if target > y else -1
-            for row in range(y + sign, target + sign, sign):
-                moves.append((x, row))
-    return moves
-
-
 def snake_svg(daily, end, *, light=False, animate=True):
     cells = calendar_data(daily, end, light)
-    moves = route(cells)
-    hits = {xy: i for i, xy in enumerate(moves)}
+    moves = route(cells) if animate else ()
+    hits = first_hits(moves)
     total = sum(c[3] for c in cells)
     active = sum(c[3] > 0 for c in cells)
     pitch, left, top = 18, 32, 15
-    span = len(moves) + 12
-    duration = max(12, round(span * 0.09, 2))
+    span = len(moves) - 1 + 10  # One second at home before the loop resets.
+    duration = span / 10
 
     def percent(k):
         return f"{100 * k / span:.4f}%"
 
     markup, style, rules, progress = [], [], [], []
     used = 0
-    for x, y, d, n, base, shade in cells:
+    for day_index, (x, y, d, n, base, shade) in enumerate(cells):
         xx, yy = left + x * pitch - 7, top + y * pitch - 7
         markup.append(
             f'<rect x="{xx}" y="{yy}" width="14" height="14" rx="3" fill="{base}"><title>{d.isoformat()} · {n}</title></rect>'
         )
         if not n:
             continue
-        k = hits[(x, y)]
+        k = hits[(x, y)] if animate else day_index
         markup.append(
             f'<rect class="day hit{k}" x="{xx}" y="{yy}" width="14" height="14" '
             f'rx="3" fill="{shade}"><title>{d.isoformat()} · {n}</title></rect>'
         )
-        # A cell dims after collection and remains distinguishable from an empty day.
         if animate:
+            # End the step when the leading edge reaches the tile. Hold until wrap.
+            contact = percent(k - (8.4 + 7) / pitch)
             style += [
-                (
-                    f"@keyframes eat{k}{{0%,{percent(k)}{{opacity:1}}"
-                    f"{percent(k + 1)},97.2%{{opacity:.50}}100%{{opacity:1}}}}"
-                ),
-                (
-                    f"@keyframes add{k}{{0%,{percent(k)}{{opacity:0}}"
-                    f"{percent(k + 1)},97.2%{{opacity:1}}100%{{opacity:0}}}}"
-                ),
+                f"@keyframes eat{k}{{0%{{opacity:1}}{contact},100%{{opacity:0}}}}",
+                f"@keyframes add{k}{{0%{{opacity:0}}{contact},100%{{opacity:1}}}}",
             ]
             rules += [
                 f".hit{k}{{animation-name:eat{k}}}",
@@ -213,13 +168,13 @@ def snake_svg(daily, end, *, light=False, animate=True):
         cursor = 25.0
         track = "#e6ebf2" if light else "#1c2634"
         markup += [
-            '<clipPath id="track"><rect x="25" y="153" width="950" height="5" rx="2.5"/></clipPath>',
-            f'<g clip-path="url(#track)"><rect x="25" y="153" width="950" height="5" fill="{track}"/>',
+            '<clipPath id="track"><rect x="25" y="182" width="950" height="5" rx="2.5"/></clipPath>',
+            f'<g clip-path="url(#track)"><rect x="25" y="182" width="950" height="5" fill="{track}"/>',
         ]
         for k, n, color in sorted(progress):
             length = 950 * n / total
             markup.append(
-                f'<rect class="bar piece{k}" x="{cursor:.3f}" y="153" width="{length + 0.2:.3f}" '
+                f'<rect class="bar piece{k}" x="{cursor:.3f}" y="182" width="{length + 0.2:.3f}" '
                 f'height="5" fill="{color}"/>'
             )
             cursor += length
@@ -227,51 +182,62 @@ def snake_svg(daily, end, *, light=False, animate=True):
         body = ["#ff8a7a", "#ffd45c", "#58ebc2", "#5dc8ff", "#bc96ff", "#fffbea"]
         if light:
             body = ["#ce4365", "#cf7912", "#0f9675", "#0575ba", "#7850e5", "#212b43"]
-        frames = []
-        for k, (x, y) in enumerate(moves):
-            if 0 < k < len(moves) - 1:
-                a, b = moves[k - 1], moves[k + 1]
-                if a[0] == x == b[0] or a[1] == y == b[1]:
-                    continue
-            frames.append(
-                f"{percent(k)}{{transform:translate({left + x * pitch}px,{top + y * pitch}px)}}"
+        # Each segment follows the same physical steps, including its own
+        # initial and final pose. Never wrap an individual segment mid-route.
+        history = HOME[:0:-1] + moves
+        for index in reversed(range(len(HOME))):
+            start = len(HOME) - 1 - index
+            positions = history[start : start + len(moves)]
+            frames = []
+            for k, (x, y) in enumerate(positions):
+                if 0 < k < len(moves) - 1:
+                    a, b = positions[k - 1], positions[k + 1]
+                    if a[0] + b[0] == 2 * x and a[1] + b[1] == 2 * y:
+                        continue
+                at = percent(k) if k < len(moves) - 1 else percent(k) + ",100%"
+                frames.append(
+                    f"{at}{{transform:translate({left + x * pitch}px,{top + y * pitch}px)}}"
+                )
+            style.append(f"@keyframes crawl{index}{{" + "".join(frames) + "}")
+            rules.append(
+                f".trail{index}{{animation:crawl{index} {duration}s linear infinite}}"
             )
-        style.append(
-            "@keyframes crawl{"
-            + "".join(frames)
-            + "100%{transform:translate(1022px,69px)}}"
-        )
-        rules.append(f".trail{{animation:crawl {duration}s linear infinite}}")
-        for index, tint in enumerate(body):
-            radius = 4.8 + 0.72 * index
-            delay = (len(body) - 1 - index) * duration / span
+            radius = 8.4 - index
+            # Spread the six V3.2 pigments across the four original segments.
+            start_color, end_color = ((5, 5), (4, 3), (3, 2), (1, 0))[index]
+            tint = f"url(#segment{index})"
+            markup.append(
+                f'<linearGradient id="segment{index}"><stop stop-color="{body[start_color]}"/><stop offset="1" stop-color="{body[end_color]}"/></linearGradient>'
+            )
             outline = "#f9fafc" if light else "#0c1220"
             markup += [
-                f'<g class="trail" style="animation-delay:{delay:.6f}s" transform="translate(-21 69)">',
+                f'<g class="trail trail{index}" transform="translate({left + index * pitch} {top - pitch})">',
                 (
                     f'<rect x="{-radius:.2f}" y="{-radius:.2f}" width="{2 * radius:.2f}" height="{2 * radius:.2f}" '
                     f'rx="4.5" fill="{tint}" stroke="{outline}" stroke-width="1.6"/>'
                 ),
             ]
-            if index == len(body) - 1:
+            if index == 0:
                 markup.append(
-                    f'<path d="M2 -3v1M2 2v1" stroke="{outline}" stroke-width="2.4" stroke-linecap="round"/>'
+                    f'<path d="M-2 -3v1M-2 2v1" stroke="{outline}" stroke-width="2.4" stroke-linecap="round"/>'
                 )
             markup.append("</g>")
         style += [
             "@media (prefers-reduced-motion:no-preference){",
-            f".day,.bar{{animation-duration:{duration}s;animation-iteration-count:infinite;animation-timing-function:linear}}",
+            f".day,.bar{{animation-duration:{duration}s;animation-iteration-count:infinite;animation-timing-function:steps(1,end)}}",
             *rules,
             "}",
             "@media (prefers-reduced-motion:reduce){.trail,.bar{display:none}}",
         ]
     assert used == total
-    height = 167 if animate and total else 138
+    width, height, origin = (
+        (1032, 226, "-16 -34") if animate and total else (1000, 138, "0 0")
+    )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" '
-        f'viewBox="0 0 1000 {height}" overflow="hidden" role="img" aria-labelledby="snakeTitle key">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="{origin} {width} {height}" overflow="hidden" role="img" aria-labelledby="snakeTitle key">'
         f'<title id="snakeTitle">{total} contributions across {active} active days</title>'
         f'<desc id="key">365 days ending {end.isoformat()}. Hue follows the order of active dates. '
-        "Intensity shows activity. The snake temporarily dims collected days.</desc>"
+        "Intensity shows activity. Collected days reset after the snake returns home.</desc>"
         f"<style>{''.join(style)}</style>{''.join(markup)}</svg>\n"
     )

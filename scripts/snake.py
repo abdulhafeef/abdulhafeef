@@ -5,9 +5,10 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from calendar_art import calendar_data, route, snake_svg
+from calendar_art import calendar_data, snake_svg
 from collect import DAY, calendar
 from refresh import validate, write
+from snk import first_hits, route
 
 PREFIX = "github-contribution-grid-snake"
 
@@ -24,14 +25,14 @@ def validate_calendar(svg, days, end, light, animate):
     """Check the actual tiles separately from the trail and collection bar."""
     root = validate(svg)
     cells = calendar_data(days, end, light)
-    steps = {xy: i for i, xy in enumerate(route(cells))}
+    steps = first_hits(route(cells)) if animate else {}
     tiles, pieces = [], []
-    for x, y, day, count, base, pigment in cells:
+    for day_index, (x, y, day, count, base, pigment) in enumerate(cells):
         pos = (str(25 + 18 * x), str(8 + 18 * y))
         label = f"{day} · {count}"
         tiles.append((*pos, "", base, label))
         if count:
-            step = steps[x, y]
+            step = steps[x, y] if animate else day_index
             tiles.append((*pos, f"day hit{step}", pigment, label))
             if animate:
                 pieces.append((step, pigment))

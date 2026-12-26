@@ -387,7 +387,7 @@ class Output(unittest.TestCase):
             else:
                 allowed.extend(
                     f"scripts/{module}.py"
-                    for module in ("calendar_art", "collect", "refresh", "snake")
+                    for module in ("calendar_art", "collect", "refresh", "snake", "snk")
                 )
             self.assertEqual(workflow.count("  push:"), 1)
             self.assertEqual(

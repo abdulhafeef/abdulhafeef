@@ -11,7 +11,8 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from calendar_art import DARK, LIGHT, ONE, calendar_data, route, snake_svg, stats_svg
+from calendar_art import DARK, LIGHT, ONE, calendar_data, snake_svg, stats_svg
+from snk import HOME, first_hits, route
 from spectrum import heading_svg, landscape_svg, radar, weekly_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -113,7 +114,11 @@ class ProfileArt(unittest.TestCase):
                 daily = {d - i * ONE: int(rng.random() < threshold) for i in range(365)}
                 cells = calendar_data(daily, d)
                 moves = route(cells)
-                self.assertEqual(len(moves), len(set(moves)))
+                self.assertEqual(moves[0], HOME[0])
+                if any(daily.values()):
+                    self.assertEqual(moves[-4:][::-1], HOME)
+                for cell, k in first_hits(moves).items():
+                    self.assertEqual(moves.index(cell), k)
                 self.assertTrue(
                     all(
                         abs(x - X) + abs(y - Y) == 1
@@ -122,6 +127,38 @@ class ProfileArt(unittest.TestCase):
                 )
                 self.assertTrue({(x, y) for x, y, _, n, *_ in cells if n} <= set(moves))
                 self.assertEqual(len({(x, y) for x, y, *_ in cells}), 365)
+
+    def test_first_contact_removes_overlay_until_home_reset(self):
+        for light in (True, False):
+            cells = calendar_data(self.days, self.end, light)
+            moves = route(cells)
+            span = len(moves) - 1 + 10
+            root = ET.fromstring(snake_svg(self.days, self.end, light=light))
+            css = root.findtext(SVG + "style")
+            self.assertIn("animation-timing-function:steps(1,end)", css)
+            self.assertNotIn("opacity:.", css)
+            bases = {
+                (r.get("x"), r.get("y")): r.get("fill")
+                for r in root.findall(SVG + "rect")
+                if r.get("class") is None
+            }
+            for x, y, _, n, base, _ in cells:
+                self.assertEqual(bases[str(25 + 18 * x), str(8 + 18 * y)], base)
+                if n:
+                    step = moves.index((x, y))
+                    at = f"{100 * (step - 15.4 / 18) / span:.4f}%"
+                    self.assertIn(
+                        f"@keyframes eat{step}{{0%{{opacity:1}}{at},100%{{opacity:0}}}}",
+                        css,
+                    )
+                    self.assertIn(
+                        f"@keyframes add{step}{{0%{{opacity:0}}{at},100%{{opacity:1}}}}",
+                        css,
+                    )
+            for i, (x, y) in enumerate(HOME):
+                pos = f"transform:translate({32 + 18 * x}px,{15 + 18 * y}px)"
+                self.assertIn(f"@keyframes crawl{i}{{0.0000%{{{pos}", css)
+                self.assertIn(f"{100 * (len(moves) - 1) / span:.4f}%,100%{{{pos}", css)
 
     def test_degenerate_cases(self):
         for n in (0, 1, 10**6):
