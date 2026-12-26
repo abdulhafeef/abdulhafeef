@@ -83,9 +83,10 @@ def calendar(start, end):
 def normalize(c, start, end):
     grid = c["contributionCalendar"]
     days = [
-        (date.fromisoformat(d["date"]), number(d["contributionCount"]))
+        (day, number(d["contributionCount"]))
         for w in grid["weeks"]
         for d in w["contributionDays"]
+        if (day := date.fromisoformat(d["date"])) <= end
     ]
     expected = [start + i * DAY for i in range((end - start).days + 1)]
     if [d for d, _ in days] != expected or sum(n for _, n in days) != number(

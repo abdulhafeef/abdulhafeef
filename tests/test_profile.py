@@ -80,6 +80,13 @@ class Data(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect.normalize(c, D, D)
 
+    def test_padded_future_day(self):
+        c = collection()
+        c["contributionCalendar"]["weeks"][0]["contributionDays"].append(
+            {"date": str(D + collect.DAY), "contributionCount": 800}
+        )
+        self.assertEqual(collect.normalize(c, D, D)[0], {D: 7})
+
     def test_missing_day(self):
         with self.assertRaises(ValueError):
             collect.normalize(collection(), D, D + collect.DAY)
