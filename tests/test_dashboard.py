@@ -224,10 +224,10 @@ class GraphTests(unittest.TestCase):
         row = (
             (ROOT / "README.md")
             .read_text()
-            .split("Selected Projects</h2>")[1]
+            .split('alt="Projects"')[1]
             .split("<details>")[0]
         )
-        projects = re.findall(r"\]\(https://github.com/([^)]+)\)", row)
+        projects = re.findall(r'href="https://github.com/([^"]+)"', row)
         self.assertEqual(
             projects,
             [
@@ -236,7 +236,6 @@ class GraphTests(unittest.TestCase):
                 "abdulhafeef/digital-seva-website",
                 "mshareef-git/Osmium",
                 "abdulhafeef/omarchy-tsukiyo-theme",
-                "abdulhafeef/omarchy-milky-way-theme",
             ],
         )
 

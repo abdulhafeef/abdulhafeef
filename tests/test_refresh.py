@@ -2,6 +2,7 @@
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -275,9 +276,7 @@ class InventoryTests(unittest.TestCase):
             path = Path(d)
             manual = "Handwritten intro\n" + README + "\nHandwritten note"
             (path / "README.md").write_text(manual)
-            (path / "assets").mkdir()
-            for f in (ROOT / "assets").glob("*.*"):
-                (path / "assets" / f.name).write_bytes(f.read_bytes())
+            shutil.copytree(ROOT / "assets", path / "assets")
 
             def run():
                 refresh.refresh(s, ["real link"], path)

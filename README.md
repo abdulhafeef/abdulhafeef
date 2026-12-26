@@ -26,19 +26,20 @@
   <img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Python, TypeScript, JavaScript, C, C++, Java, HTML, CSS, React, Node.js, Tailwind CSS, PyTorch, TensorFlow, OpenCV, Arduino, Raspberry Pi, MySQL, MongoDB, Docker, Linux, Bash, Git, GitHub and VS Code" />
 </p>
 
-<h2 align="center">Selected Projects</h2>
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/projects-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/projects-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/projects-light.svg"><img width="1000" alt="Projects" src="assets/projects/projects-dark.svg"></picture></p>
 
-**[SpendWise AI](https://github.com/abdulhafeef/spendwise-ai)** — Spending insights in rupees
+<p align="center">
+<a href="https://github.com/abdulhafeef/spendwise-ai"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/spendwise-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/spendwise-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/spendwise-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/spendwise-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/spendwise-fit-light.svg"><img alt="SpendWise AI — See where your money goes across wallets and budgets." src="assets/projects/spendwise-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/built-it"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/built-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/built-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/built-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/built-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/built-fit-light.svg"><img alt="Built-It — Learn Python as you build and run a city." src="assets/projects/built-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/digital-seva-website"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/seva-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/seva-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/seva-fit-light.svg"><img alt="Digital Seva — Find application guides in Kannada and English." src="assets/projects/seva-fit-dark.svg"></picture></a>
+</p>
 
-**[Built-It](https://github.com/abdulhafeef/built-it)** — A city that grows as you learn Python
+<p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/open-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/open-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/open-light.svg"><img width="1000" alt="Open source" src="assets/projects/open-dark.svg"></picture></p>
 
-**[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** — Civic guides in Kannada and English
-
-**[Osmium](https://github.com/mshareef-git/Osmium)** — I built the guided meditation feature for our four-person college project
-
-**[Tsukiyo 月夜](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** — A moonlit Omarchy theme
-
-**[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** — An Omarchy theme inspired by the night sky
+<p align="center">
+<a href="https://github.com/mshareef-git/Osmium"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/osmium-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/osmium-compact-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/osmium-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/osmium-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/osmium-fit-light.svg"><img alt="Osmium — I built the meditation feature for our four-person project." src="assets/projects/osmium-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/omarchy-tsukiyo-theme"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/tsukiyo-compact-dark.svg"><source media="(min-width: 1460px) and (prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-light.svg"><source media="(min-width: 1460px)" srcset="assets/projects/tsukiyo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/tsukiyo-fit-light.svg"><img alt="Tsukiyo 月夜 — A moonlit theme for Omarchy, with a lavender palette." src="assets/projects/tsukiyo-fit-dark.svg"></picture></a>
+</p>
 
 <details>
 <summary>Project notes, demos and contributions</summary>
@@ -47,11 +48,10 @@
 - **[Built-It](https://github.com/abdulhafeef/built-it)** · Solve Python challenges to grow an isometric city in the browser.
 - **[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** · Find document checklists and ask application questions in English or Kannada. [Live site](https://digital-seva-website.pages.dev/)
 - **[Tsukiyo](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** · An Omarchy theme pairing midnight navy and lavender with painterly wallpapers.
-- **[Milky Way](https://github.com/abdulhafeef/omarchy-milky-way-theme)** · A second Omarchy theme brings gold highlights to a deep night sky.
 - **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
 
 <!--START_SECTION:repositories-->
-**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project)
+**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project) · [omarchy-milky-way-theme](https://github.com/abdulhafeef/omarchy-milky-way-theme)
 
 **Public forks** · [NOVEN](https://github.com/abdulhafeef/NOVEN) · [NOVNN](https://github.com/abdulhafeef/NOVNN)
 <!--END_SECTION:repositories-->

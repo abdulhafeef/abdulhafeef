@@ -22,17 +22,20 @@ def validate_header(data):
         raise ValueError("Unexpected profile header")
 
 
-def validate(svg):
+def validate(svg, *, fit=False):
     if re.search(r"@import|url\s*\((?!#)", svg, re.IGNORECASE):
         raise ValueError("External dependency")
     root = ET.fromstring(svg)
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("Expected SVG")
     _, _, w, h = map(float, root.attrib["viewBox"].split())
+    width, height = (float(root.attrib[k]) for k in ("width", "height"))
     if (
         w <= 0
         or h <= 0
-        or (w, h) != tuple(float(root.attrib[k]) for k in ("width", "height"))
+        or (not fit and (w, h) != (width, height))
+        or min(width, height) <= 0
+        or abs(width * h / w - height) > 0.5
     ):
         raise ValueError("Incorrect SVG size")
     ids = set()
@@ -124,7 +127,7 @@ def refresh(stats, lines, root=ROOT):
             content = files[ref.split("/")[-1]]
         else:
             content = (root / ref).read_text()
-            validate(content)
+            validate(content, fit=ref.startswith("assets/projects/") and "-fit-" in ref)
         if fragment and f'id="{fragment}"' not in content:
             raise ValueError("Missing SVG target")
     for name, svg in files.items():

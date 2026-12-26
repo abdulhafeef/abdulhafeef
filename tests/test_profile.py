@@ -295,7 +295,7 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 33)
+        self.assertEqual(len(paths), 71)
         self.assertEqual(sum(p.endswith("#still") for p in paths), 1)
         self.assertEqual(sum("-static" in p for p in paths), 8)
         self.assertEqual(
@@ -309,7 +309,7 @@ class Output(unittest.TestCase):
         )
         for path in paths:
             if path.endswith(".svg"):
-                refresh.validate((ROOT / path).read_text())
+                refresh.validate((ROOT / path).read_text(), fit="-fit-" in path)
         self.assertEqual((ROOT / "assets/typing.svg").read_text(), typing_svg.typing())
 
     def test_header_and_heading_sources(self):

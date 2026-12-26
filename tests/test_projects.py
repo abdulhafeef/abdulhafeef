@@ -10,30 +10,27 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import refresh
 
 MD = (ROOT / "README.md").read_text()
-SECTION = MD.split(">Selected Projects</h2>")[1].split("<details>")[0]
+SECTION = MD.split('alt="Projects"')[1].split("<details>")[0]
 EXPECTED = [
     ("abdulhafeef/spendwise-ai", "SpendWise AI"),
     ("abdulhafeef/built-it", "Built-It"),
     ("abdulhafeef/digital-seva-website", "Digital Seva"),
     ("mshareef-git/Osmium", "Osmium"),
     ("abdulhafeef/omarchy-tsukiyo-theme", "Tsukiyo 月夜"),
-    ("abdulhafeef/omarchy-milky-way-theme", "Milky Way"),
 ]
 
 
 class Projects(unittest.TestCase):
     def test_independent_links(self):
         links = re.findall(
-            r"\*\*\[([^]]+)\]\(https://github.com/([^)]+)\)\*\* — (.+)", SECTION
+            r'<a href="https://github.com/([^"]+)"><picture>.*?<img alt="([^"]+)"[^>]*></picture></a>',
+            SECTION,
         )
-        self.assertEqual([(repo, title) for title, repo, _ in links], EXPECTED)
-        self.assertEqual(
-            links[3][2],
-            "I built the guided meditation feature for our four-person college project",
-        )
-        self.assertNotIn("<img", SECTION)
-        self.assertNotIn("assets/projects", MD)
-        self.assertFalse(list((ROOT / "assets/projects").glob("*.svg")))
+        self.assertEqual([(repo, alt.split(" — ")[0]) for repo, alt in links], EXPECTED)
+        self.assertIn("meditation feature for our four-person project", links[3][1])
+        self.assertNotIn("milky-way", MD.split("<!--START_SECTION:repositories-->")[0])
+        self.assertEqual(SECTION.count("</picture></a>"), 5)
+        self.assertIn('alt="Open source"', SECTION)
 
     def test_notes(self):
         for link in (
@@ -52,6 +49,7 @@ class Projects(unittest.TestCase):
             name.split("/")[1]: {"fork": False, "archived": False}
             for name, _ in EXPECTED
         }
+        inventory["omarchy-milky-way-theme"] = {"fork": False, "archived": False}
         inventory["another"] = {"fork": True, "archived": False}
         changed = refresh.repository_list(MD, inventory)
         before, after = changed.split("<!--START_SECTION:repositories-->")
@@ -59,5 +57,6 @@ class Projects(unittest.TestCase):
         self.assertTrue(MD.startswith(before) and MD.endswith(tail))
         self.assertIn("Project notes, demos and contributions", before)
         self.assertIn("mshareef-git/Osmium/pull/3", before)
+        self.assertIn("omarchy-milky-way-theme", extra)
         self.assertIn("Public forks** · [another]", extra)
         self.assertNotIn("spendwise-ai", extra)
