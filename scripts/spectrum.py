@@ -111,7 +111,7 @@ def line_path(values, left, base, width, height, high):
 
 
 def canvas(w, h, title, description, content, style="", light=False):
-    fg, bg = ("#172039", "#ffffff") if light else ("#edf3fc", "#0d1117")
+    fg, bg = ("#152431", "#ffffff") if light else ("#edf3fc", "#0d1117")
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc" '
@@ -132,16 +132,16 @@ def ink(light):
     """Shared chart spectrum with stronger contrast on white."""
     if light:
         return (
-            "#8545d7",
-            "#5142d4",
-            "#1b66c9",
-            "#087daf",
-            "#008879",
-            "#399639",
-            "#8b8906",
-            "#b77400",
-            "#d6491f",
-            "#ce235f",
+            "#7231BA",
+            "#4933C2",
+            "#1259BB",
+            "#006395",
+            "#006E5B",
+            "#28721F",
+            "#726300",
+            "#955000",
+            "#B53A12",
+            "#B41C50",
         )
     return (
         "#c193ff",
@@ -231,7 +231,7 @@ def weekly_svg(
     )
     high = gap * 4
     muted, rule, bg = (
-        ("#46546c", "#d9dfeb", "#ffffff")
+        ("#35485D", "#BAC8D5", "#ffffff")
         if light
         else ("#aab9cf", "#273041", "#0d1117")
     )
@@ -253,7 +253,7 @@ def weekly_svg(
         ),
         f'<mask id="under"><path d="{path}V{base}H{left}Z" fill="url(#fade)"/></mask></defs>',
     ]
-    accent = "#985000" if light else "#ffd266"
+    accent = "#955000" if light else "#ffd266"
     if mobile:
         s += [
             txt(15, 35, name, 28, accent, 700),
@@ -341,7 +341,7 @@ def weekly_svg(
     )
 
 
-def terrain(daily, end, animate=True):
+def terrain(daily, end, animate=True, *, light=False):
     """Project one tile per real day. Each column inherits an animated pigment."""
     rows = validate(daily, end, 365)
     offset = (rows[0][0].weekday() + 1) % 7
@@ -362,16 +362,23 @@ def terrain(daily, end, animate=True):
     ]
     groups, css = [], []
     defined = set()
+
+    def pigment(position, highlight=False):
+        color = glint(position) if highlight else swatch(position)
+        if light:
+            return blend(color, "#152431", 0.14 if highlight else 0.22)
+        return color
+
     for week in range(53):
         k = 1.02 + (week / 52) * 15.84
-        color = swatch(k)
+        color = pigment(k)
         if animate:
             # A travelling tide of colour. Its position wraps seamlessly every 12s.
             css += [
                 (
-                    f"@keyframes w{week}{{0%,100%{{fill:{swatch(k - 0.93)}}}"
-                    f"25%{{fill:{swatch(k + 0.72)}}}33%{{fill:{glint(k + 0.93)}}}"
-                    f"40%{{fill:{swatch(k + 1.12)}}}65%{{fill:{swatch(k + 0.62)}}}}}"
+                    f"@keyframes w{week}{{0%,100%{{fill:{pigment(k - 0.93)}}}"
+                    f"25%{{fill:{pigment(k + 0.72)}}}33%{{fill:{pigment(k + 0.93, True)}}}"
+                    f"40%{{fill:{pigment(k + 1.12)}}}65%{{fill:{pigment(k + 0.62)}}}}}"
                 )
             ]
         x, y = 101 + 16.4 * week, 104 + 4.56 * week
@@ -416,7 +423,7 @@ def radar(counts, x, y, light, size=16):
     labels = ["Commits", "PRs", "Issues", "Reviews", "Repos"]
     mx = max(1, max(counts))
     radius = 62
-    grid, label = ("#cbd6e7", "#435470") if light else ("#394559", "#bdc9db")
+    grid, label = ("#BAC8D5", "#35485D") if light else ("#394559", "#bdc9db")
     palette = ink(light)
     nodes = [palette[i] for i in (3, 7, 9, 0, 4)]
     paint, _ = spectrum_gradient("radarInk", x - 40, x + 40, light, False)
@@ -508,7 +515,7 @@ def donut(languages, x, y, light, size=16):
                 row,
                 percent,
                 size,
-                "#52647d" if light else "#a9b8ce",
+                "#35485D" if light else "#a9b8ce",
                 anchor="end",
             ),
         ]
@@ -520,8 +527,8 @@ def landscape_svg(
     daily, end, *, counts, languages, light=False, mobile=False, animate=True
 ):
     """counts in order commits, PRs, issues, reviews, repositories with commits."""
-    blocks, css = terrain(daily, end, animate)
-    muted = "#52647d" if light else "#a9b8ce"
+    blocks, css = terrain(daily, end, animate, light=light)
+    muted = "#35485D" if light else "#a9b8ce"
     text = [
         txt(22, 36, "Contribution landscape", 34 if mobile else 21, weight=650),
         txt(

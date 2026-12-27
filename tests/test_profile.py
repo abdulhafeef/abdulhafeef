@@ -295,7 +295,7 @@ class Output(unittest.TestCase):
         md = (ROOT / "README.md").read_text()
         activity.replace(md, [])
         paths = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', md)
-        self.assertEqual(len(paths), 68)
+        self.assertEqual(len(paths), 69)
         self.assertEqual(sum(p.endswith("#still") for p in paths), 1)
         self.assertEqual(sum("-static" in p for p in paths), 8)
         self.assertEqual(
@@ -325,6 +325,14 @@ class Output(unittest.TestCase):
             '<img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">',
             md,
         )
+        self.assertIn(
+            'media="(prefers-color-scheme: light)" srcset="assets/header-light.png"', md
+        )
+        light = (ROOT / "assets/header-light.png").read_bytes()
+        refresh.validate_header(light, light=True)
+        self.assertEqual(int.from_bytes(light[16:20]), 3 * int.from_bytes(light[20:24]))
+        with self.assertRaises(ValueError):
+            refresh.validate_header(light)
         self.assertNotIn("header.svg", md)
         data = (ROOT / "assets/header.png").read_bytes()
         refresh.validate_header(data)

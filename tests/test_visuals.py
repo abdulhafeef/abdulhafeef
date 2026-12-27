@@ -24,7 +24,7 @@ from calendar_art import (
     stats_svg,
 )
 from snk import HOME, first_hits, route
-from spectrum import heading_svg, landscape_svg, radar, weekly_svg
+from spectrum import heading_svg, ink, landscape_svg, radar, weekly_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -60,6 +60,28 @@ class ProfileArt(unittest.TestCase):
                 if r.get("class", "").startswith("day ")
             ]
             self.assertEqual(dots, [c[5] for c in active])
+
+    def test_light_text_contrast(self):
+        def luminance(color):
+            channels = [v / 255 for v in bytes.fromhex(color[1:])]
+            return sum(
+                weight * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+                for v, weight in zip(channels, (0.2126, 0.7152, 0.0722), strict=True)
+            )
+
+        colors = set(LIGHT) | set(ink(True))
+        assets = Path(__file__).resolve().parents[1] / "assets"
+        for path in assets.rglob("*-light.svg"):
+            for label in ET.parse(path).iter(SVG + "text"):
+                fill = label.get("fill", "").upper()
+                if fill == "#FFFFFF":
+                    self.assertEqual(label.text, "NORMAL")
+                elif fill.startswith("#"):
+                    colors.add(fill)
+        # The card surface gives lower contrast than the white page.
+        for color in colors:
+            ratio = (luminance("#F8FAFC") + 0.05) / (luminance(color) + 0.05)
+            self.assertGreaterEqual(ratio, 4.5, color)
 
     def test_light_calendar_blends_pigments_with_white(self):
         days = dict.fromkeys(self.days, 1)

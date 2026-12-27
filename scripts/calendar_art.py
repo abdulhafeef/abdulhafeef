@@ -8,7 +8,7 @@ from math import dist, sqrt
 from snk import HOME, first_hits, route
 
 DARK = ("#bd94ff", "#39d6ef", "#ffd458", "#ff7973")
-LIGHT = ("#7841c6", "#007993", "#995305", "#c9324c")
+LIGHT = ("#006E5B", "#955000", "#005E9B", "#AA294E")
 BAND = (
     "#a774ff",
     "#866bff",
@@ -70,7 +70,7 @@ def stats_svg(
     values = (total, visible_commits, pull_requests, issues)
     counts_ok(values)
     labels = ("Contributions", "Visible commits", "Pull requests", "Issues")
-    text, muted = ("#202c40", "#505e72") if light else ("#e8edf5", "#a5b4c6")
+    text, muted = ("#152431", "#35485D") if light else ("#e8edf5", "#a5b4c6")
     width, height = (560, 265) if mobile else (1000, 134)
     palette = LIGHT if light else DARK
     parts = [

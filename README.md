@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning">
+  <picture><source media="(prefers-color-scheme: light)" srcset="assets/header-light.png"><img src="assets/header.png" width="100%" alt="Abdul Hafeef — Computational Intelligence &amp; Statistical Learning"></picture>
   <br>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/typing.svg#still">
@@ -13,17 +13,17 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/abdulhafeef"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-    <a href="https://www.linkedin.com/in/abdul-hafeef-59272532b/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-    <a href="mailto:abdulhafeefgit@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></a>
-    <img src="https://komarev.com/ghpvc/?username=abdulhafeef&style=for-the-badge&color=7C3AED&label=VIEWS" alt="Profile views estimated by Komarev" />
-    <img src="https://img.shields.io/github/stars/abdulhafeef?affiliations=OWNER&style=for-the-badge&color=06B6D4&labelColor=0d1117" alt="Stars received on owned repositories" />
+    <a href="https://github.com/abdulhafeef"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/GitHub-152431?style=for-the-badge&logo=github&logoColor=white"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></picture></a>
+    <a href="https://www.linkedin.com/in/abdul-hafeef-59272532b/"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/LinkedIn-005887?style=for-the-badge&logo=linkedin&logoColor=white"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></picture></a>
+    <a href="mailto:abdulhafeefgit@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Gmail-A22C31?style=for-the-badge&logo=gmail&logoColor=white"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/></picture></a>
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://komarev.com/ghpvc/?username=abdulhafeef&style=for-the-badge&color=955000&label=VIEWS"><img src="https://komarev.com/ghpvc/?username=abdulhafeef&style=for-the-badge&color=7C3AED&label=VIEWS" alt="Profile views estimated by Komarev" /></picture>
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/stars/abdulhafeef?affiliations=OWNER&style=for-the-badge&color=006E5B&labelColor=152431"><img src="https://img.shields.io/github/stars/abdulhafeef?affiliations=OWNER&style=for-the-badge&color=06B6D4&labelColor=0d1117" alt="Stars received on owned repositories" /></picture>
 </p>
 
 <h2 align="center"><img src="assets/code.svg" width="22" alt=""> Skills &amp; Tools</h2>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Python, TypeScript, JavaScript, C, C++, Java, HTML, CSS, React, Node.js, Tailwind CSS, PyTorch, TensorFlow, OpenCV, Arduino, Raspberry Pi, MySQL, MongoDB, Docker, Linux, Bash, Git, GitHub and VS Code" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8&theme=light"><img src="https://skillicons.dev/icons?i=py,ts,js,c,cpp,java,html,css,react,nodejs,tailwind,pytorch,tensorflow,opencv,arduino,raspberrypi,mysql,mongodb,docker,linux,bash,git,github,vscode&perline=8" alt="Python, TypeScript, JavaScript, C, C++, Java, HTML, CSS, React, Node.js, Tailwind CSS, PyTorch, TensorFlow, OpenCV, Arduino, Raspberry Pi, MySQL, MongoDB, Docker, Linux, Bash, Git, GitHub and VS Code" /></picture>
 </p>
 
 <p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/projects-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/projects-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/projects-light.svg"><img width="1000" alt="Projects" src="assets/projects/projects-dark.svg"></picture></p>

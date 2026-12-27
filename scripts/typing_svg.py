@@ -45,8 +45,8 @@ def typing():
     total = sum(track[0] for track in tracks)
     style = [
         """svg{color:#006E5B}text{font:600 20px ui-monospace,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}
-    .block{fill:#955000}
-    @media(prefers-color-scheme:dark){svg{color:#6EE1BD}.block{fill:#FFCA60}}
+    .block{fill:#955000}.inverse{fill:#FFFFFF}
+    @media(prefers-color-scheme:dark){svg{color:#6EE1BD}.block{fill:#FFCA60}.inverse{fill:#17152d}}
     @media(prefers-reduced-motion:no-preference){
     @supports (x:1px){
     .still{display:none}.motion{display:inline}
@@ -102,7 +102,7 @@ def typing():
         {rect} class="block"/>
         <g clip-path="url(#mask{i})">
           <use href="#sentence{i}" fill="currentColor"/>
-          <use href="#sentence{i}" clip-path="url(#cell{i})" fill="#17152d"/>
+          <use href="#sentence{i}" clip-path="url(#cell{i})" class="inverse"/>
         </g></g>''')
         offset += duration
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="46" viewBox="0 0 {WIDTH} 46">

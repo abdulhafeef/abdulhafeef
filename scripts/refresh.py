@@ -15,10 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 HEADER_SHA256 = "03a8c80ba060902460d241e4ba5f88431148ba36bb55728e5a08652f0be0446f"
+LIGHT_HEADER_SHA256 = "2cf4c99b58680513882b7dea4ee16a21c09000fa202ea3d6fb7da0560b3fb25b"
 
 
-def validate_header(data):
-    if hashlib.sha256(data).hexdigest() != HEADER_SHA256:
+def validate_header(data, *, light=False):
+    if hashlib.sha256(data).hexdigest() != (
+        LIGHT_HEADER_SHA256 if light else HEADER_SHA256
+    ):
         raise ValueError("Unexpected profile header")
 
 
@@ -118,8 +121,10 @@ def refresh(stats, lines, root=ROOT):
         validate(svg)
     for ref in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', updated):
         ref, _, fragment = ref.partition("#")
-        if ref == "assets/header.png" and not fragment:
-            validate_header((root / ref).read_bytes())
+        if ref in ("assets/header.png", "assets/header-light.png") and not fragment:
+            validate_header(
+                (root / ref).read_bytes(), light=ref == "assets/header-light.png"
+            )
             continue
         if ref.startswith("assets/generated/"):
             if ref.split("/")[-1] not in files:
