@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from calendar_art import (
     DARK,
+    LEVELS,
     LIGHT,
     ONE,
     calendar_data,
@@ -46,7 +47,7 @@ class ProfileArt(unittest.TestCase):
                 blank[self.end - i * ONE] = 1
             cells = calendar_data(blank, self.end, light)
             active = [c for c in cells if c[3]]
-            self.assertEqual(len({c[4] for c in cells}), 53)
+            self.assertEqual(len({c[4] for c in cells}), 1 if light else 53)
             self.assertEqual(len({c[5] for c in active}), 9)
             self.assertTrue(all(c[4] == c[5] for c in cells if c[3] == 0))
             # In the static file there is no snake to contribute any colours.
@@ -59,6 +60,24 @@ class ProfileArt(unittest.TestCase):
                 if r.get("class", "").startswith("day ")
             ]
             self.assertEqual(dots, [c[5] for c in active])
+
+    def test_light_calendar_blends_pigments_with_white(self):
+        days = dict.fromkeys(self.days, 1)
+        empty = calendar_data(dict.fromkeys(days, 0), self.end, light=True)
+        self.assertEqual({c[4] for c in empty}, {"#E9EEF3"})
+        full = calendar_data(
+            days, self.end, light=True, levels=dict.fromkeys(days, LEVELS[-1])
+        )
+        for level, fraction in zip(LEVELS[1:], (0.4, 0.6, 0.8, 1.0), strict=True):
+            cells = calendar_data(
+                days, self.end, light=True, levels=dict.fromkeys(days, level)
+            )
+            for cell, solid in zip(cells, full, strict=True):
+                rgb = bytes.fromhex(solid[5][1:])
+                expected = bytes(
+                    round(255 * (1 - fraction) + channel * fraction) for channel in rgb
+                )
+                self.assertEqual(bytes.fromhex(cell[5][1:]), expected)
 
     def test_clustered_days_follow_the_spectrum(self):
         # Hue in degrees, unwrapped through red. The trail never contributes.
@@ -75,7 +94,9 @@ class ProfileArt(unittest.TestCase):
                         [r.findtext(SVG + "title") for r in base],
                         [f"{d} · {daily[d]}" for d in sorted(daily)],
                     )
-                    self.assertEqual(len({r.get("fill") for r in base}), 53)
+                    self.assertEqual(
+                        len({r.get("fill") for r in base}), 1 if light else 53
+                    )
                     active = [r for r in tiles if r.get("class", "").startswith("day ")]
                     hues = []
                     for r in active:
@@ -183,6 +204,27 @@ class ProfileArt(unittest.TestCase):
                     (b[0] - a[0]) * duration * 145 / 100,
                     delta=0.001,
                 )
+
+    def test_github_levels_control_intensity_independently_of_count(self):
+        days = dict.fromkeys(self.days, 1)
+        for light in (False, True):
+            previous = calendar_data(dict.fromkeys(days, 0), self.end, light)
+            for level in LEVELS[1:]:
+                cells = calendar_data(
+                    days, self.end, light, levels=dict.fromkeys(days, level)
+                )
+                for old, new in zip(previous, cells, strict=True):
+
+                    def brightness(cell):
+                        r, g, b = bytes.fromhex(cell[-1][1:])
+                        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+                    difference = brightness(new) - brightness(old)
+                    self.assertGreater(-difference if light else difference, 12)
+                previous = cells
+        for bad in ("NONE", "UNKNOWN", None):
+            with self.assertRaises(ValueError):
+                calendar_data(days, self.end, levels=dict.fromkeys(days, bad))
 
     def test_degenerate_cases(self):
         for n in (0, 1, 10**6):

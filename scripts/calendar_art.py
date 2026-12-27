@@ -24,6 +24,21 @@ BAND = (
     "#ff7654",
     "#ff4479",
 )
+LIGHT_BAND = (
+    "#7836DB",
+    "#553ADC",
+    "#254ECE",
+    "#0070C8",
+    "#008BB9",
+    "#009BAD",
+    "#009982",
+    "#09994C",
+    "#659D0A",
+    "#C49400",
+    "#DB7600",
+    "#E44C1B",
+    "#D71D56",
+)
 ONE = timedelta(days=1)
 
 
@@ -37,10 +52,10 @@ def mix(a, b, part):
     )
 
 
-def hue(fraction):
-    z = max(0, min(1, fraction)) * (len(BAND) - 1)
-    lo = min(int(z), len(BAND) - 2)
-    return mix(BAND[lo], BAND[lo + 1], z - lo)
+def hue(fraction, band=BAND):
+    z = max(0, min(1, fraction)) * (len(band) - 1)
+    lo = min(int(z), len(band) - 2)
+    return mix(band[lo], band[lo + 1], z - lo)
 
 
 def counts_ok(numbers):
@@ -89,6 +104,13 @@ def stats_svg(
 
 PITCH = 18
 HEAD_RADIUS = 8.4
+LEVELS = (
+    "NONE",
+    "FIRST_QUARTILE",
+    "SECOND_QUARTILE",
+    "THIRD_QUARTILE",
+    "FOURTH_QUARTILE",
+)
 
 
 def motion_path(moves):
@@ -148,7 +170,7 @@ def motion_path(moves):
     )
 
 
-def calendar_data(daily, end, light=False):
+def calendar_data(daily, end, light=False, *, levels=None):
     """Return (week, weekday, date, count, base, active) for each of 365 days."""
     start = end - 364 * ONE
     offset = (start.weekday() + 1) % 7
@@ -161,30 +183,31 @@ def calendar_data(daily, end, light=False):
     cells = []
     for i, (d, n) in enumerate(zip(dates, values)):
         x, y = divmod(offset + i, 7)
-        # Soft colour across the entire calendar. No bright marks for zero days.
-        base = mix(
-            "#edf0f7" if light else "#131927", hue(x / 52), 0.1355 if light else 0.132
-        )
+        base = "#E9EEF3" if light else mix("#131927", hue(x / 52), 0.132)
+        if levels is None:
+            # Legacy count-only inputs use four equal bands, as in the solver.
+            level = (4 * n + peak - 1) // peak
+        else:
+            level = LEVELS.index(levels.get(d))
+            if bool(n) != bool(level):
+                raise ValueError("GitHub level contradicts the contribution count")
         pigment = base
         if n:
             # Date rank stretches the palette across the active days even in sparse years.
             # Amount is encoded separately by intensity, so a small late day stays small.
             fraction = rank / (active - 1) if active > 1 else 0.43
-            shade = hue(0.92 * fraction + 0.08 * x / 52)
-            strength = sqrt(n / peak)
+            shade = hue(0.92 * fraction + 0.08 * x / 52, LIGHT_BAND if light else BAND)
             if light:
-                pigment = mix(
-                    "#fcfdff", mix(shade, "#050f23", 0.34), 0.56 + 0.44 * strength
-                )
+                pigment = mix("#FFFFFF", shade, (0, 0.4, 0.6, 0.8, 1)[level])
             else:
-                pigment = mix(base, shade, 0.62 + 0.38 * strength)
+                pigment = mix(base, shade, (0, 0.30, 0.50, 0.75, 1)[level])
             rank += 1
         cells.append((x, y, d, n, base, pigment))
     return cells
 
 
-def snake_svg(daily, end, *, light=False, animate=True):
-    cells = calendar_data(daily, end, light)
+def snake_svg(daily, end, *, light=False, animate=True, levels=None):
+    cells = calendar_data(daily, end, light, levels=levels)
     moves = route(cells) if animate else ()
     hits = first_hits(moves)
     total = sum(c[3] for c in cells)
@@ -225,7 +248,7 @@ def snake_svg(daily, end, *, light=False, animate=True):
     # The bar follows the order the snake actually meets cells; segment widths show counts.
     if animate and total:
         cursor = 25.0
-        track = "#e6ebf2" if light else "#1c2634"
+        track = "#E9EEF3" if light else "#1c2634"
         markup += [
             '<clipPath id="track"><rect x="25" y="182" width="950" height="5" rx="2.5"/></clipPath>',
             f'<g clip-path="url(#track)"><rect x="25" y="182" width="950" height="5" fill="{track}"/>',
@@ -240,7 +263,7 @@ def snake_svg(daily, end, *, light=False, animate=True):
         markup.append("</g>")
         body = ["#ff8a7a", "#ffd45c", "#58ebc2", "#5dc8ff", "#bc96ff", "#fffbea"]
         if light:
-            body = ["#ce4365", "#cf7912", "#0f9675", "#0575ba", "#7850e5", "#212b43"]
+            body = ["#C52250", "#B76400", "#006E5B", "#006DA9", "#6939D2", "#152431"]
         style.append("@keyframes crawl{" + frames + "}")
         for index in reversed(range(len(HOME))):
             rules.append(
@@ -253,7 +276,7 @@ def snake_svg(daily, end, *, light=False, animate=True):
             markup.append(
                 f'<linearGradient id="segment{index}"><stop stop-color="{body[start_color]}"/><stop offset="1" stop-color="{body[end_color]}"/></linearGradient>'
             )
-            outline = "#f9fafc" if light else "#0c1220"
+            outline = "#FFFFFF" if light else "#0c1220"
             markup += [
                 f'<g class="trail trail{index}" transform="translate({left + index * pitch} {top - pitch})">',
                 (
