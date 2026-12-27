@@ -196,6 +196,13 @@ class Data(unittest.TestCase):
 
 
 class Output(unittest.TestCase):
+    def test_light_skills_survive_github_srcset_parsing(self):
+        md = (ROOT / "README.md").read_text()
+        # GitHub splits srcset on literal commas, even inside query strings.
+        dark = re.search(r'src="(https://skillicons[.]dev/[^"]+)"', md)[1]
+        light = dark.replace(",", "%2C") + "&theme=light"
+        self.assertIn(f'srcset="{light}"', md)
+
     def test_summary(self):
         value = activity.summary("[bad](javascript:x) <b> @test | **hi**")
         self.assertNotIn("<", value)
