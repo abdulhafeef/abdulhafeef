@@ -59,7 +59,7 @@ def windows(start, end):
         start = last + DAY
 
 
-def calendar(start, end):
+def calendar(start, end, *, include_levels=False):
     query = """query($from:DateTime!, $to:DateTime!){
       user(login:"abdulhafeef"){contributionsCollection(from:$from,to:$to){
         totalCommitContributions totalPullRequestContributions totalIssueContributions
@@ -68,6 +68,10 @@ def calendar(start, end):
         commitContributionsByRepository(maxRepositories:100){repository{isPrivate}}
         contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}
       }}}"""
+    if include_levels:
+        query = query.replace(
+            "date contributionCount", "date contributionCount contributionLevel"
+        )
     result = api(
         "graphql",
         "-f",
@@ -77,7 +81,17 @@ def calendar(start, end):
         "-f",
         f"to={end}T23:59:59Z",
     )
-    return normalize(result["data"]["user"]["contributionsCollection"], start, end)
+    collection = result["data"]["user"]["contributionsCollection"]
+    days, counts = normalize(collection, start, end)
+    if not include_levels:
+        return days, counts
+    levels = {
+        day: record["contributionLevel"]
+        for week in collection["contributionCalendar"]["weeks"]
+        for record in week["contributionDays"]
+        if (day := date.fromisoformat(record["date"])) in days
+    }
+    return days, levels
 
 
 def normalize(c, start, end):

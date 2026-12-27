@@ -373,7 +373,8 @@ class VisualTests(unittest.TestCase):
             "git add -- github-contribution-grid-snake{,-dark}{,-static}.svg", SNAKE
         )
         days = fixture()["days"]
-        with patch("snake.calendar", return_value=(days, [])):
+        levels = dict.fromkeys(days, "FIRST_QUARTILE")
+        with patch("snake.calendar", return_value=(days, levels)):
             data = snake.snapshot()
         with TemporaryDirectory() as d:
             directory = Path(d)
@@ -393,6 +394,7 @@ class VisualTests(unittest.TestCase):
                         max(days),
                         "-dark" not in name,
                         "-static" not in name,
+                        levels,
                     )
             bad = json.loads(data)
             bad.pop(min(bad))

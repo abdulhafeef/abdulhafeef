@@ -1,19 +1,30 @@
 """Regression checks on rendered calendar and chart marks."""
 
 import itertools
+import re
 import sys
 import unittest
 from colorsys import rgb_to_hsv
 from datetime import date
+from math import dist
 from pathlib import Path
 from random import Random
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from calendar_art import DARK, LIGHT, ONE, calendar_data, snake_svg, stats_svg
+from calendar_art import (
+    DARK,
+    LEVELS,
+    LIGHT,
+    ONE,
+    calendar_data,
+    motion_path,
+    snake_svg,
+    stats_svg,
+)
 from snk import HOME, first_hits, route
-from spectrum import heading_svg, landscape_svg, radar, weekly_svg
+from spectrum import heading_svg, ink, landscape_svg, radar, weekly_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -36,7 +47,7 @@ class ProfileArt(unittest.TestCase):
                 blank[self.end - i * ONE] = 1
             cells = calendar_data(blank, self.end, light)
             active = [c for c in cells if c[3]]
-            self.assertEqual(len({c[4] for c in cells}), 53)
+            self.assertEqual(len({c[4] for c in cells}), 1 if light else 53)
             self.assertEqual(len({c[5] for c in active}), 9)
             self.assertTrue(all(c[4] == c[5] for c in cells if c[3] == 0))
             # In the static file there is no snake to contribute any colours.
@@ -49,6 +60,46 @@ class ProfileArt(unittest.TestCase):
                 if r.get("class", "").startswith("day ")
             ]
             self.assertEqual(dots, [c[5] for c in active])
+
+    def test_light_text_contrast(self):
+        def luminance(color):
+            channels = [v / 255 for v in bytes.fromhex(color[1:])]
+            return sum(
+                weight * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+                for v, weight in zip(channels, (0.2126, 0.7152, 0.0722), strict=True)
+            )
+
+        colors = set(LIGHT) | set(ink(True))
+        assets = Path(__file__).resolve().parents[1] / "assets"
+        for path in assets.rglob("*-light.svg"):
+            for label in ET.parse(path).iter(SVG + "text"):
+                fill = label.get("fill", "").upper()
+                if fill == "#FFFFFF":
+                    self.assertEqual(label.text, "NORMAL")
+                elif fill.startswith("#"):
+                    colors.add(fill)
+        # The card surface gives lower contrast than the white page.
+        for color in colors:
+            ratio = (luminance("#F8FAFC") + 0.05) / (luminance(color) + 0.05)
+            self.assertGreaterEqual(ratio, 4.5, color)
+
+    def test_light_calendar_blends_pigments_with_white(self):
+        days = dict.fromkeys(self.days, 1)
+        empty = calendar_data(dict.fromkeys(days, 0), self.end, light=True)
+        self.assertEqual({c[4] for c in empty}, {"#E9EEF3"})
+        full = calendar_data(
+            days, self.end, light=True, levels=dict.fromkeys(days, LEVELS[-1])
+        )
+        for level, fraction in zip(LEVELS[1:], (0.4, 0.6, 0.8, 1.0), strict=True):
+            cells = calendar_data(
+                days, self.end, light=True, levels=dict.fromkeys(days, level)
+            )
+            for cell, solid in zip(cells, full, strict=True):
+                rgb = bytes.fromhex(solid[5][1:])
+                expected = bytes(
+                    round(255 * (1 - fraction) + channel * fraction) for channel in rgb
+                )
+                self.assertEqual(bytes.fromhex(cell[5][1:]), expected)
 
     def test_clustered_days_follow_the_spectrum(self):
         # Hue in degrees, unwrapped through red. The trail never contributes.
@@ -65,7 +116,9 @@ class ProfileArt(unittest.TestCase):
                         [r.findtext(SVG + "title") for r in base],
                         [f"{d} · {daily[d]}" for d in sorted(daily)],
                     )
-                    self.assertEqual(len({r.get("fill") for r in base}), 53)
+                    self.assertEqual(
+                        len({r.get("fill") for r in base}), 1 if light else 53
+                    )
                     active = [r for r in tiles if r.get("class", "").startswith("day ")]
                     hues = []
                     for r in active:
@@ -132,7 +185,7 @@ class ProfileArt(unittest.TestCase):
         for light in (True, False):
             cells = calendar_data(self.days, self.end, light)
             moves = route(cells)
-            span = len(moves) - 1 + 10
+            _, _, _, contacts = motion_path(moves)
             root = ET.fromstring(snake_svg(self.days, self.end, light=light))
             css = root.findtext(SVG + "style")
             self.assertIn("animation-timing-function:steps(1,end)", css)
@@ -146,7 +199,7 @@ class ProfileArt(unittest.TestCase):
                 self.assertEqual(bases[str(25 + 18 * x), str(8 + 18 * y)], base)
                 if n:
                     step = moves.index((x, y))
-                    at = f"{100 * (step - 15.4 / 18) / span:.4f}%"
+                    at = f"{100 * contacts[step]:.7f}%"
                     self.assertIn(
                         f"@keyframes eat{step}{{0%{{opacity:1}}{at},100%{{opacity:0}}}}",
                         css,
@@ -155,10 +208,45 @@ class ProfileArt(unittest.TestCase):
                         f"@keyframes add{step}{{0%{{opacity:0}}{at},100%{{opacity:1}}}}",
                         css,
                     )
-            for i, (x, y) in enumerate(HOME):
-                pos = f"transform:translate({32 + 18 * x}px,{15 + 18 * y}px)"
-                self.assertIn(f"@keyframes crawl{i}{{0.0000%{{{pos}", css)
-                self.assertIn(f"{100 * (len(moves) - 1) / span:.4f}%,100%{{{pos}", css)
+            self.assertEqual(css.count("@keyframes crawl"), 1)
+            self.assertEqual(css.count("animation:crawl "), len(HOME))
+            self.assertEqual(css.count("s linear -"), len(HOME))
+            frames = re.findall(
+                r"([\d.]+)%\{transform:translate\(([-\d.]+)px,([-\d.]+)px\)", css
+            )
+            points = [tuple(map(float, frame)) for frame in frames]
+            self.assertEqual(points[0][0], 0)
+            self.assertEqual(points[-1][0], 100)
+            self.assertEqual(points[0][1:], points[-1][1:])
+            duration = float(re.search(r"animation:crawl ([\d.]+)s", css)[1])
+            for a, b in itertools.pairwise(points):
+                self.assertGreater(b[0], a[0])
+                self.assertAlmostEqual(
+                    dist(a[1:], b[1:]),
+                    (b[0] - a[0]) * duration * 145 / 100,
+                    delta=0.001,
+                )
+
+    def test_github_levels_control_intensity_independently_of_count(self):
+        days = dict.fromkeys(self.days, 1)
+        for light in (False, True):
+            previous = calendar_data(dict.fromkeys(days, 0), self.end, light)
+            for level in LEVELS[1:]:
+                cells = calendar_data(
+                    days, self.end, light, levels=dict.fromkeys(days, level)
+                )
+                for old, new in zip(previous, cells, strict=True):
+
+                    def brightness(cell):
+                        r, g, b = bytes.fromhex(cell[-1][1:])
+                        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+                    difference = brightness(new) - brightness(old)
+                    self.assertGreater(-difference if light else difference, 12)
+                previous = cells
+        for bad in ("NONE", "UNKNOWN", None):
+            with self.assertRaises(ValueError):
+                calendar_data(days, self.end, levels=dict.fromkeys(days, bad))
 
     def test_degenerate_cases(self):
         for n in (0, 1, 10**6):

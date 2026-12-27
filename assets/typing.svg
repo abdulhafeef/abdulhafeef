@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="46" viewBox="0 0 520 46">
     <style>svg{color:#006E5B}text{font:600 20px ui-monospace,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}
-    .block{fill:#955000}
-    @media(prefers-color-scheme:dark){svg{color:#6EE1BD}.block{fill:#FFCA60}}
+    .block{fill:#955000}.inverse{fill:#FFFFFF}
+    @media(prefers-color-scheme:dark){svg{color:#6EE1BD}.block{fill:#FFCA60}.inverse{fill:#17152d}}
     @media(prefers-reduced-motion:no-preference){
     @supports (x:1px){
     .still{display:none}.motion{display:inline}
@@ -39,7 +39,7 @@
         <rect y="12" width="12" height="22" rx="1.4" class="block"/>
         <g clip-path="url(#mask0)">
           <use href="#sentence0" fill="currentColor"/>
-          <use href="#sentence0" clip-path="url(#cell0)" fill="#17152d"/>
+          <use href="#sentence0" clip-path="url(#cell0)" class="inverse"/>
         </g></g><g id="row1" transform="translate(68 0)">
         <defs>
           <text id="sentence1" y="30" textLength="384" lengthAdjust="spacingAndGlyphs">Curiosity, translated into code.</text>
@@ -49,7 +49,7 @@
         <rect y="12" width="12" height="22" rx="1.4" class="block"/>
         <g clip-path="url(#mask1)">
           <use href="#sentence1" fill="currentColor"/>
-          <use href="#sentence1" clip-path="url(#cell1)" fill="#17152d"/>
+          <use href="#sentence1" clip-path="url(#cell1)" class="inverse"/>
         </g></g><g id="row2" transform="translate(50 0)">
         <defs>
           <text id="sentence2" y="30" textLength="420" lengthAdjust="spacingAndGlyphs">Finding patterns in the unexpected.</text>
@@ -59,7 +59,7 @@
         <rect y="12" width="12" height="22" rx="1.4" class="block"/>
         <g clip-path="url(#mask2)">
           <use href="#sentence2" fill="currentColor"/>
-          <use href="#sentence2" clip-path="url(#cell2)" fill="#17152d"/>
+          <use href="#sentence2" clip-path="url(#cell2)" class="inverse"/>
         </g></g><g id="row3" transform="translate(20 0)">
         <defs>
           <text id="sentence3" y="30" textLength="480" lengthAdjust="spacingAndGlyphs">Somewhere between logic and imagination.</text>
@@ -69,5 +69,5 @@
         <rect y="12" width="12" height="22" rx="1.4" class="block"/>
         <g clip-path="url(#mask3)">
           <use href="#sentence3" fill="currentColor"/>
-          <use href="#sentence3" clip-path="url(#cell3)" fill="#17152d"/>
+          <use href="#sentence3" clip-path="url(#cell3)" class="inverse"/>
         </g></g></g></svg>

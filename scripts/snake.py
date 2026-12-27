@@ -15,16 +15,16 @@ PREFIX = "github-contribution-grid-snake"
 
 def snapshot():
     end = datetime.now(UTC).date()
-    days, _ = calendar(end - 364 * DAY, end)
+    days, levels = calendar(end - 364 * DAY, end, include_levels=True)
     return json.dumps(
-        {d.isoformat(): n for d, n in days.items()}, separators=(",", ":")
+        {d.isoformat(): [n, levels[d]] for d, n in days.items()}, separators=(",", ":")
     )
 
 
-def validate_calendar(svg, days, end, light, animate):
+def validate_calendar(svg, days, end, light, animate, levels=None):
     """Check the actual tiles separately from the trail and collection bar."""
     root = validate(svg)
-    cells = calendar_data(days, end, light)
+    cells = calendar_data(days, end, light, levels=levels)
     steps = first_hits(route(cells)) if animate else {}
     tiles, pieces = [], []
     for day_index, (x, y, day, count, base, pigment) in enumerate(cells):
@@ -62,7 +62,9 @@ def validate_calendar(svg, days, end, light, animate):
 
 
 def publish(data, directory):
-    days = {date.fromisoformat(k): n for k, n in json.loads(data).items()}
+    records = {date.fromisoformat(k): v for k, v in json.loads(data).items()}
+    days = {day: record[0] for day, record in records.items()}
+    levels = {day: record[1] for day, record in records.items()}
     if len(days) != 365:
         raise ValueError("Expected 365 days")
     end = max(days)
@@ -72,8 +74,8 @@ def publish(data, directory):
             path = directory / f"{PREFIX}{theme}{suffix}.svg"
             if path.is_symlink():
                 raise ValueError("Unexpected output symlink")
-            svg = snake_svg(days, end, light=light, animate=animate)
-            validate_calendar(svg, days, end, light, animate)
+            svg = snake_svg(days, end, light=light, animate=animate, levels=levels)
+            validate_calendar(svg, days, end, light, animate, levels)
             files[path] = svg
     for path, svg in files.items():
         write(path, svg)
