@@ -1,17 +1,27 @@
 """Regression checks on rendered calendar and chart marks."""
 
 import itertools
+import re
 import sys
 import unittest
 from colorsys import rgb_to_hsv
 from datetime import date
+from math import dist
 from pathlib import Path
 from random import Random
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from calendar_art import DARK, LIGHT, ONE, calendar_data, snake_svg, stats_svg
+from calendar_art import (
+    DARK,
+    LIGHT,
+    ONE,
+    calendar_data,
+    motion_path,
+    snake_svg,
+    stats_svg,
+)
 from snk import HOME, first_hits, route
 from spectrum import heading_svg, landscape_svg, radar, weekly_svg
 
@@ -132,7 +142,7 @@ class ProfileArt(unittest.TestCase):
         for light in (True, False):
             cells = calendar_data(self.days, self.end, light)
             moves = route(cells)
-            span = len(moves) - 1 + 10
+            _, _, _, contacts = motion_path(moves)
             root = ET.fromstring(snake_svg(self.days, self.end, light=light))
             css = root.findtext(SVG + "style")
             self.assertIn("animation-timing-function:steps(1,end)", css)
@@ -146,7 +156,7 @@ class ProfileArt(unittest.TestCase):
                 self.assertEqual(bases[str(25 + 18 * x), str(8 + 18 * y)], base)
                 if n:
                     step = moves.index((x, y))
-                    at = f"{100 * (step - 15.4 / 18) / span:.4f}%"
+                    at = f"{100 * contacts[step]:.7f}%"
                     self.assertIn(
                         f"@keyframes eat{step}{{0%{{opacity:1}}{at},100%{{opacity:0}}}}",
                         css,
@@ -155,10 +165,24 @@ class ProfileArt(unittest.TestCase):
                         f"@keyframes add{step}{{0%{{opacity:0}}{at},100%{{opacity:1}}}}",
                         css,
                     )
-            for i, (x, y) in enumerate(HOME):
-                pos = f"transform:translate({32 + 18 * x}px,{15 + 18 * y}px)"
-                self.assertIn(f"@keyframes crawl{i}{{0.0000%{{{pos}", css)
-                self.assertIn(f"{100 * (len(moves) - 1) / span:.4f}%,100%{{{pos}", css)
+            self.assertEqual(css.count("@keyframes crawl"), 1)
+            self.assertEqual(css.count("animation:crawl "), len(HOME))
+            self.assertEqual(css.count("s linear -"), len(HOME))
+            frames = re.findall(
+                r"([\d.]+)%\{transform:translate\(([-\d.]+)px,([-\d.]+)px\)", css
+            )
+            points = [tuple(map(float, frame)) for frame in frames]
+            self.assertEqual(points[0][0], 0)
+            self.assertEqual(points[-1][0], 100)
+            self.assertEqual(points[0][1:], points[-1][1:])
+            duration = float(re.search(r"animation:crawl ([\d.]+)s", css)[1])
+            for a, b in itertools.pairwise(points):
+                self.assertGreater(b[0], a[0])
+                self.assertAlmostEqual(
+                    dist(a[1:], b[1:]),
+                    (b[0] - a[0]) * duration * 145 / 100,
+                    delta=0.001,
+                )
 
     def test_degenerate_cases(self):
         for n in (0, 1, 10**6):

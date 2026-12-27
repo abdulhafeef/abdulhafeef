@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import timedelta
-from math import sqrt
+from math import dist, sqrt
 
 from snk import HOME, first_hits, route
 
@@ -87,6 +87,67 @@ def stats_svg(
     return "".join(parts) + "</svg>\n"
 
 
+PITCH = 18
+HEAD_RADIUS = 8.4
+
+
+def motion_path(moves):
+    """Round Snk turns and measure one closed path in SVG units."""
+    points = []
+    distances = []
+    contacts = {}
+    centers = []
+    radius = 4.0
+    reach = PITCH - HEAD_RADIUS - 7
+
+    def append(x, y):
+        point = (x, y)
+        distances.append(distances[-1] + dist(points[-1], point) if points else 0.0)
+        points.append(point)
+
+    # Begin at the incoming tangent. Rotate the timeline to the middle of
+    # the home turn below, so the head and tail share one seamless loop.
+    for i, (x, y) in enumerate(moves[:-1]):
+        px, py = moves[i - 1] if i else moves[-2]
+        nx, ny = moves[i + 1]
+        dx, dy = nx - x, ny - y
+        cx, cy = 32 + PITCH * x, 15 + PITCH * y
+        if (x - px, y - py) == (dx, dy):
+            append(cx, cy)
+            centers.append(distances[-1])
+            contacts[i + 1] = distances[-1] + reach
+            continue
+        # A quadratic corner stays inside the tile. The leading edge touches
+        # the next tile when its outgoing displacement reaches 'reach'.
+        touch = sqrt(reach / radius)
+        for t in sorted([j / 8 for j in range(9)] + [touch]):
+            incoming = radius * (1 - t) ** 2
+            outgoing = radius * t * t
+            append(
+                cx + (px - x) * incoming + dx * outgoing,
+                cy + (py - y) * incoming + dy * outgoing,
+            )
+            if t == 0.5:
+                centers.append(distances[-1])
+            if t == touch:
+                contacts[i + 1] = distances[-1]
+    append(*points[0])
+    length = distances[-1]
+    start = centers[0]
+    frames = []
+    for distance, (x, y) in zip(distances, points, strict=True):
+        frames.append(
+            f"{100 * distance / length:.7f}%{{transform:translate({x:.4f}px,{y:.4f}px)}}"
+        )
+    delays = [(centers[-i] if i else start) / length for i in range(len(HOME))]
+    return (
+        "".join(frames),
+        length,
+        delays,
+        {k: (d - start) / length for k, d in contacts.items()},
+    )
+
+
 def calendar_data(daily, end, light=False):
     """Return (week, weekday, date, count, base, active) for each of 365 days."""
     start = end - 364 * ONE
@@ -128,12 +189,10 @@ def snake_svg(daily, end, *, light=False, animate=True):
     hits = first_hits(moves)
     total = sum(c[3] for c in cells)
     active = sum(c[3] > 0 for c in cells)
-    pitch, left, top = 18, 32, 15
-    span = len(moves) - 1 + 10  # One second at home before the loop resets.
-    duration = span / 10
-
-    def percent(k):
-        return f"{100 * k / span:.4f}%"
+    pitch, left, top = PITCH, 32, 15
+    if animate and total:
+        frames, length, phases, contacts = motion_path(moves)
+        duration = round(length / 145, 6)
 
     markup, style, rules, progress = [], [], [], []
     used = 0
@@ -151,7 +210,7 @@ def snake_svg(daily, end, *, light=False, animate=True):
         )
         if animate:
             # End the step when the leading edge reaches the tile. Hold until wrap.
-            contact = percent(k - (8.4 + 7) / pitch)
+            contact = f"{100 * contacts[k]:.7f}%"
             style += [
                 f"@keyframes eat{k}{{0%{{opacity:1}}{contact},100%{{opacity:0}}}}",
                 f"@keyframes add{k}{{0%{{opacity:0}}{contact},100%{{opacity:1}}}}",
@@ -182,27 +241,12 @@ def snake_svg(daily, end, *, light=False, animate=True):
         body = ["#ff8a7a", "#ffd45c", "#58ebc2", "#5dc8ff", "#bc96ff", "#fffbea"]
         if light:
             body = ["#ce4365", "#cf7912", "#0f9675", "#0575ba", "#7850e5", "#212b43"]
-        # Each segment follows the same physical steps, including its own
-        # initial and final pose. Never wrap an individual segment mid-route.
-        history = HOME[:0:-1] + moves
+        style.append("@keyframes crawl{" + frames + "}")
         for index in reversed(range(len(HOME))):
-            start = len(HOME) - 1 - index
-            positions = history[start : start + len(moves)]
-            frames = []
-            for k, (x, y) in enumerate(positions):
-                if 0 < k < len(moves) - 1:
-                    a, b = positions[k - 1], positions[k + 1]
-                    if a[0] + b[0] == 2 * x and a[1] + b[1] == 2 * y:
-                        continue
-                at = percent(k) if k < len(moves) - 1 else percent(k) + ",100%"
-                frames.append(
-                    f"{at}{{transform:translate({left + x * pitch}px,{top + y * pitch}px)}}"
-                )
-            style.append(f"@keyframes crawl{index}{{" + "".join(frames) + "}")
             rules.append(
-                f".trail{index}{{animation:crawl{index} {duration}s linear infinite}}"
+                f".trail{index}{{animation:crawl {duration}s linear {-phases[index] * duration:.8f}s infinite}}"
             )
-            radius = 8.4 - index
+            radius = HEAD_RADIUS - index
             # Spread the six V3.2 pigments across the four original segments.
             start_color, end_color = ((5, 5), (4, 3), (3, 2), (1, 0))[index]
             tint = f"url(#segment{index})"
