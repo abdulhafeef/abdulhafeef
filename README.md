@@ -31,7 +31,7 @@
 <p align="center">
 <a href="https://github.com/abdulhafeef/spendwise-ai"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/spendwise-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/spendwise-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/spendwise-fit-light.svg"><img alt="SpendWise AI — See where your money goes across wallets and budgets." src="assets/projects/spendwise-fit-dark.svg"></picture></a>
 <a href="https://github.com/abdulhafeef/built-it"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/built-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/built-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/built-fit-light.svg"><img alt="Built-It — Learn Python as you build and run a city." src="assets/projects/built-fit-dark.svg"></picture></a>
-<a href="https://github.com/abdulhafeef/digital-seva-website"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/seva-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/seva-fit-light.svg"><img alt="Digital Seva — Find application guides in Kannada and English." src="assets/projects/seva-fit-dark.svg"></picture></a>
+<a href="https://github.com/abdulhafeef/digital-seva"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/seva-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/seva-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/seva-fit-light.svg"><img alt="Digital Seva — Bilingual online application and travel services platform." src="assets/projects/seva-fit-dark.svg"></picture></a>
 </p>
 
 <p align="center"><picture><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/projects/open-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/projects/open-compact-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/open-light.svg"><img width="1000" alt="Open source" src="assets/projects/open-dark.svg"></picture></p>
@@ -46,7 +46,7 @@
 
 - **[SpendWise AI](https://github.com/abdulhafeef/spendwise-ai)** · Track spending in rupees across wallets and compare it with monthly budgets and savings goals. [Live app](https://spendwise-ai-iota.vercel.app)
 - **[Built-It](https://github.com/abdulhafeef/built-it)** · Solve Python challenges to grow an isometric city in the browser.
-- **[Digital Seva](https://github.com/abdulhafeef/digital-seva-website)** · Find document checklists and ask application questions in English or Kannada. [Live site](https://digital-seva-website.pages.dev/)
+- **[Digital Seva](https://github.com/abdulhafeef/digital-seva)** · Bilingual online application and travel services platform. [Live site](https://digital-seva-website.pages.dev/)
 - **[Tsukiyo](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)** · An Omarchy theme pairing midnight navy and lavender with painterly wallpapers.
 - **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
 

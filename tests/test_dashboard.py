@@ -233,7 +233,7 @@ class GraphTests(unittest.TestCase):
             [
                 "abdulhafeef/spendwise-ai",
                 "abdulhafeef/built-it",
-                "abdulhafeef/digital-seva-website",
+                "abdulhafeef/digital-seva",
                 "mshareef-git/Osmium",
                 "abdulhafeef/omarchy-tsukiyo-theme",
             ],
