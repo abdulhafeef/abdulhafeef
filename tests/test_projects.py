@@ -14,7 +14,7 @@ SECTION = MD.split('alt="Projects"')[1].split("<details>")[0]
 EXPECTED = [
     ("abdulhafeef/spendwise-ai", "SpendWise AI"),
     ("abdulhafeef/built-it", "Built-It"),
-    ("abdulhafeef/digital-seva-website", "Digital Seva"),
+    ("abdulhafeef/digital-seva", "Digital Seva"),
     ("mshareef-git/Osmium", "Osmium"),
     ("abdulhafeef/omarchy-tsukiyo-theme", "Tsukiyo 月夜"),
 ]
@@ -83,3 +83,19 @@ class Projects(unittest.TestCase):
         self.assertIn("omarchy-milky-way-theme", extra)
         self.assertIn("Public forks** · [another]", extra)
         self.assertNotIn("spendwise-ai", extra)
+        self.assertNotIn("digital-seva", extra)
+        self.assertEqual(changed.count("https://github.com/abdulhafeef/digital-seva"), 2)
+        self.assertNotIn("github.com/abdulhafeef/digital-seva-website", changed)
+        self.assertEqual(
+            changed.count("Bilingual online application and travel services platform."), 2
+        )
+        for size in ("", "fit-"):
+            for theme in ("light", "dark"):
+                card = ROOT / f"assets/projects/seva-{size}{theme}.svg"
+                for line in (
+                    "Digital Seva",
+                    "Bilingual online application",
+                    "and travel services platform.",
+                    "FULL STACK / WEB",
+                ):
+                    self.assertIn(f">{line}</text>", card.read_text())
