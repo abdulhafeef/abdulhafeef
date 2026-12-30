@@ -84,11 +84,13 @@ class Projects(unittest.TestCase):
         self.assertIn("Public forks** · [another]", extra)
         self.assertNotIn("spendwise-ai", extra)
         self.assertNotIn("digital-seva", extra)
-        self.assertEqual(changed.count("https://github.com/abdulhafeef/digital-seva"), 2)
-        self.assertNotIn("github.com/abdulhafeef/digital-seva-website", changed)
-        self.assertEqual(
-            changed.count("Bilingual online application and travel services platform."), 2
-        )
+        # Recent activity can independently link to the same project.
+        showcase = "https://github.com/abdulhafeef/digital-seva"
+        description = "Bilingual online application and travel services platform."
+        self.assertIn(f'<a href="{showcase}"><picture>', before)
+        self.assertIn(f'alt="Digital Seva — {description}"', before)
+        self.assertIn(f"**[Digital Seva]({showcase})** · {description}", before)
+        self.assertNotIn(f"{showcase}-website", before)
         for size in ("", "fit-"):
             for theme in ("light", "dark"):
                 card = ROOT / f"assets/projects/seva-{size}{theme}.svg"
