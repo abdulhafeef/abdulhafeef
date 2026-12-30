@@ -136,14 +136,14 @@
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
-2. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
-3. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
-4. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
-5. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
-6. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
-7. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
-8. Created [spendwise-ai repository](https://github.com/abdulhafeef/spendwise-ai)
+1. Created [digital-seva repository](https://github.com/abdulhafeef/digital-seva)
+2. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
+3. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
+4. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
+5. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
+6. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
+7. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
+8. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
 <!--END_SECTION:activity-->
 
 <p align="center"><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-still-light.svg"><source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/footer/footer-compact-still-dark.svg"><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/footer/footer-compact-dark.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-still-light.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer/footer-still-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer/footer-light.svg"><img width="1000" alt="Thanks for stopping by. One outlier can change the question." src="assets/footer/footer-dark.svg"></picture></p>
