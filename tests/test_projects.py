@@ -37,11 +37,19 @@ class Projects(unittest.TestCase):
         self.assertEqual(len(cards), 5)
         for index, card in enumerate(cards):
             self.assertNotIn("min-width", card)
-            self.assertEqual(card.count("(max-width: 680px)"), 2)
+            self.assertEqual(
+                re.findall(r"max-width: (\d+)px", card),
+                ["680", "680", "939", "939", "1239", "1239"],
+            )
             for theme in ("light", "dark"):
-                path = re.search(rf"assets/projects/[a-z]+-fit-{theme}\.svg", card)[0]
-                width = 263 if index < 3 else 397
-                self.assertIn(f'width="{width}"', (ROOT / path).read_text())
+                paths = re.findall(rf"assets/projects/[a-z-]+-{theme}\.svg", card)
+                self.assertEqual(len(paths), 4)
+                widths = (382, 184, 263) if index < 3 else (382, 278, 397)
+                for path, variant, width in zip(
+                    paths[1:], ("stack", "mid", "fit"), widths, strict=True
+                ):
+                    self.assertTrue(path.endswith(f"-{variant}-{theme}.svg"))
+                    self.assertIn(f'width="{width}"', (ROOT / path).read_text())
 
     def test_footer(self):
         footer = MD.split("<!--END_SECTION:activity-->")[1]
