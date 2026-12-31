@@ -136,14 +136,14 @@
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Created [hintleaf repository](https://github.com/abdulhafeef/hintleaf)
-2. Created [digital-seva repository](https://github.com/abdulhafeef/digital-seva)
-3. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
-4. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
-5. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
-6. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
-7. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
-8. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
+1. Merged [hintleaf PR #2](https://github.com/abdulhafeef/hintleaf/pull/2)
+2. Merged [hintleaf PR #1](https://github.com/abdulhafeef/hintleaf/pull/1) · introduce local search, SQLite indexing and document…
+3. Created [digital-seva repository](https://github.com/abdulhafeef/digital-seva)
+4. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
+5. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
+6. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
+7. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
+8. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
 <!--END_SECTION:activity-->
 
 <p align="center"><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-still-light.svg"><source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/footer/footer-compact-still-dark.svg"><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/footer/footer-compact-dark.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-still-light.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer/footer-still-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer/footer-light.svg"><img width="1000" alt="Thanks for stopping by. One outlier can change the question." src="assets/footer/footer-dark.svg"></picture></p>
