@@ -51,7 +51,7 @@
 - **[Osmium](https://github.com/mshareef-git/Osmium)** · For our four-person college mini project, I implemented [five guided meditations with separate voice and ambient audio controls](https://github.com/mshareef-git/Osmium/pull/3) and wrote [documentation](https://github.com/mshareef-git/Osmium/pull/4) for a wellness app for older adults.
 
 <!--START_SECTION:repositories-->
-**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [my-first-project](https://github.com/abdulhafeef/my-first-project) · [omarchy-milky-way-theme](https://github.com/abdulhafeef/omarchy-milky-way-theme)
+**Other public non-forks** · [abdulhafeef](https://github.com/abdulhafeef/abdulhafeef) · [hintleaf](https://github.com/abdulhafeef/hintleaf) · [my-first-project](https://github.com/abdulhafeef/my-first-project) · [omarchy-milky-way-theme](https://github.com/abdulhafeef/omarchy-milky-way-theme)
 
 **Public forks** · [NOVEN](https://github.com/abdulhafeef/NOVEN) · [NOVNN](https://github.com/abdulhafeef/NOVNN)
 <!--END_SECTION:repositories-->
@@ -136,14 +136,14 @@
 <h2 align="center">Recent Activity</h2>
 
 <!--START_SECTION:activity-->
-1. Created [digital-seva repository](https://github.com/abdulhafeef/digital-seva)
-2. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
-3. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
-4. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
-5. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
-6. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
-7. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
-8. Updated [spendwise-ai](https://github.com/abdulhafeef/spendwise-ai/commit/b43d8c68816a3e6d231bb4a18abc44fa5f81ef2d) · Employee mode, persona switcher, sign\-in timeout fix &amp;…
+1. Created [hintleaf repository](https://github.com/abdulhafeef/hintleaf)
+2. Created [digital-seva repository](https://github.com/abdulhafeef/digital-seva)
+3. Updated [built-it](https://github.com/abdulhafeef/built-it/commit/5eb906b213326f68e83c7848b9759bb460079353) · guide Leena’s island lessons and shelter order, and add…
+4. Merged [omarchy-tsukiyo-theme PR #1](https://github.com/abdulhafeef/omarchy-tsukiyo-theme/pull/1) · Tsukiyo V1\.1 — Marketplace Showcase &amp; Licensing Improvements
+5. Merged [built-it PR #2](https://github.com/abdulhafeef/built-it/pull/2) · Gameplay redesign
+6. Opened [omarchy-theme-registry issue #362](https://github.com/omacom/omarchy-theme-registry/issues/362) · Submit\: Tsukiyo
+7. Created [omarchy-tsukiyo-theme repository](https://github.com/abdulhafeef/omarchy-tsukiyo-theme)
+8. Created [omarchy-milky-way-theme repository](https://github.com/abdulhafeef/omarchy-milky-way-theme)
 <!--END_SECTION:activity-->
 
 <p align="center"><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-still-light.svg"><source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/footer/footer-compact-still-dark.svg"><source media="(max-width: 680px) and (prefers-color-scheme: light)" srcset="assets/footer/footer-compact-light.svg"><source media="(max-width: 680px)" srcset="assets/footer/footer-compact-dark.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/footer/footer-still-light.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer/footer-still-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer/footer-light.svg"><img width="1000" alt="Thanks for stopping by. One outlier can change the question." src="assets/footer/footer-dark.svg"></picture></p>
